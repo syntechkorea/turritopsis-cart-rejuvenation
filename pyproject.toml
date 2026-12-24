@@ -1,0 +1,27 @@
+[project]
+name = "turritopsis-cart-rejuvenation"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "taewoo", email = "coldwood33@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "huggingface-hub>=2.8.0",
+    "matplotlib>=3.11.2",
+    "mlx-lm>=0.32.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "rdkit>=2026.9.3",
+    "safetensors>=0.8.0",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "torch>=2.16.0",
+]
+
+[project.scripts]
+turritopsis-cart-rejuvenation = "turritopsis_cart_rejuvenation:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"

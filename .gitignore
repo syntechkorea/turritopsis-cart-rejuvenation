@@ -1,0 +1,14 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw data
+data/*.tar.gz
+data/*.h5ad
+
+# OS & Secrets
+.DS_Store
+.env
