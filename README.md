@@ -9,7 +9,7 @@
 [![Chemistry](https://img.shields.io/badge/RDKit-Canonical_SMILES-D97706?style=flat-square)](https://www.rdkit.org/)
 [![Dataset](https://img.shields.io/badge/Dataset-GSE151511_(Nature_Medicine_2020)-4F46E5?style=flat-square)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151511)
 
-[연구 배경](#연구-배경-홍해파리-역발달에서-car-t-재프로그래밍으로) · [핵심 결과](#핵심-결과-요약) · [파이프라인](#파이프라인-개요) · [농도-반응](#농도-반응-및-trade-off-분석) · [조합 시너지](#2중-약물-조합-시너지) · [한계 및 검증](#한계점과-wet-lab-검증-계획) · [실행 방법](#환경-설정-및-재현)
+[연구 배경](#연구-배경-홍해파리-역발달에서-car-t-재프로그래밍으로) · [핵심 결과](#핵심-결과-요약) · [파이프라인](#파이프라인-개요) · [농도-반응](#농도-반응-및-trade-off-분석) · [조합 시너지](#2중-약물-조합-시너지) · [반복 검증](#반복-재현성-검증-n5-및-유전자-근거) · [한계 및 검증](#한계점과-wet-lab-검증-계획) · [실행 방법](#환경-설정-및-재현)
 
 </div>
 
@@ -116,6 +116,37 @@ flowchart LR
 | **9** | **Entinostat (1 uM)** | 선택적 HDAC1/3i | `+0.0756` | `+0.0303` | `−0.0001` | `−0.0122` | `+8` |
 | — | **Ipatasertib (1 uM)** | 임상 AKT 억제제 | `+0.0205` | `0.0000` | `−0.0128` | `+0.1111` | `+11` |
 
+> **표 해석 참고 (희소성 Sparsity)**: 일부 단일 약물에서 `Δ Memory = 0.0000`이 나타나는 이유는 효과가 완전히 없어서가 아니라, 암세포주 기반 `Tahoe` 디코더 특성상 T세포 특이 기억 유전자 9개가 Stage 1 상위 잔차 토큰에 선택되지 않을 경우 0으로 기록되기 때문입니다.
+
+---
+
+## 반복 재현성 검증 (n=5) 및 유전자 근거
+
+> 검증 스크립트: [`src/run_replicates.py`](src/run_replicates.py) · 결과 JSON: [`results/replicate_validation_n5.json`](results/replicate_validation_n5.json)
+
+### 1) 실제 상승 유전자 확인 (Gene-Level Evidence)
+평균 점수만 보지 않고 Stage 1이 예측한 실제 상위 유전자를 확인한 결과, 핵심 생물학적 기전이 유전자 수준에서 뚜렷하게 포착되었습니다.
+- **`Idelalisib + Vorinostat`**: 18,238개 유전자 중 `CCR7`(#1) · `IL7R`(#4) · `CXCR4`(#6)가 최상위로 상승했습니다. 흥미롭게도 `FOXO1` 자체 mRNA는 거의 변하지 않았고(`+0.0058`), 실제로 켜진 것은 `FOXO1` 단백질이 핵으로 이동해 전사를 유도하는 **하류 기억 타겟**(`CCR7`, `IL7R`)이었습니다. 이는 PI3K–AKT 억제가 `FOXO1`의 발현량이 아닌 인산화·핵 전위를 조절한다는 알려진 기전과 일치합니다.
+- **`MK-2206 + Vorinostat`**: 조직상주 기억(T_RM) 핵심 전사인자인 `ZNF683`(HOBIT)이 전체 2위로 상승했습니다.
+- **`Ipatasertib (1 uM)`**: 살상력 보존 마커인 `GZMH`(#1) · `CD8B`(#3) · `GZMK`(#4)가 최상위에 위치했습니다.
+
+### 2) 5회 독립 반복 검증 (n=5, temperature=0.7)
+단일 추론의 확률적 변동 가능성을 검증하기 위해 3개 핵심 조건을 **각 5회 반복** (`n=5`)해 평균 ± 표준편차와 Welch t-test를 산출했습니다.
+
+<p align="center">
+  <img src="figures/fig5_replicate_validation.png" alt="n=5 반복 재현성 검증" width="94%" />
+  <br />
+  <sub><b>Fig 5. 핵심 3조건 5회 반복 재현성 검증 (n=5, mean ± SD)</b> — <code>Idelalisib + Vorinostat</code>은 5회 모두 양의 임상 전환(<code>+0.105 ± 0.033</code>)과 양의 Stage 1 순전환(<code>+21.0 ± 8.9</code>)을 재현하며 고농도 SAHA(p = 0.0038)와 단독 Idelalisib(p = 0.0060) 대비 통계적으로 유의한 우위를 보였습니다.</sub>
+</p>
+
+| 조건 (n=5) | 임상 전환 Cosine (Mean ± SD) | Stage 1 순전환 (Mean ± SD) | Δ Memory (Mean ± SD) | 통계적 검증 (Welch t-test) |
+| :--- | :---: | :---: | :---: | :--- |
+| **Idelalisib + Vorinostat** | `+0.1048 ± 0.0330` | `+21.0 ± 8.9` | `−0.0013 ± 0.0050` | 5/5회 임상 전환 & Stage 1 모두 양수 재현 |
+| **Idelalisib (1 uM)** | `+0.0610 ± 0.0556` | `−3.6 ± 11.5` | `+0.0134 ± 0.0133` | 조합 대비 Stage 1 순전환 유의하게 낮음 (`p = 0.0060`) |
+| **Vorinostat (5 uM)** | `+0.0233 ± 0.0307` | `+5.4 ± 15.8` | `−0.0071 ± 0.0095` | 조합 대비 임상 전환 Cosine 유의하게 낮음 (`p = 0.0038`) |
+
+> **정직한 관찰**: `Idelalisib + Vorinostat`의 **전역 임상 전환도**(`p = 0.0038`)와 **디코더 독립 Stage 1 일치도**(`p = 0.0060`)는 5회 반복에서 강하게 재현되었지만, 암세포주 기반 `Tahoe` 디코더에서 9개 T세포 기억 유전자(`Δ Memory`)의 출현은 반복 간 희소성 편차를 보였습니다. 이는 일차 인간 T세포 전용 디코더 재학습이 필요한 구체적 근거가 됩니다.
+
 ---
 
 ## 한계점과 Wet-lab 검증 계획
@@ -134,18 +165,22 @@ flowchart LR
 ├── src/
 │   ├── cellgemma_drug_engine.py   # RDKit SMILES + MLX Stage 1 + Tahoe ExpressionDecoder 엔진
 │   ├── run_drug_screen.py         # 18개 약물·농도·조합 가상 스크리닝 스크립트
-│   └── generate_figures.py        # 농도-반응 · Pareto · 시너지 · 순위 Figure 4장 생성
+│   ├── run_replicates.py          # 핵심 3조건 n=5 반복 재현성 및 통계 검증
+│   ├── generate_figures.py        # 농도-반응 · Pareto · 시너지 · 순위 Figure 1~4 생성
+│   └── generate_fig5.py           # n=5 반복 검증 에러바 Figure 5 생성
 ├── figures/
 │   ├── graphical_abstract.jpg     # Turritopsis-CAR-T 3단 그래픽 초록
 │   ├── fig1_dose_response_curves.png
 │   ├── fig2_pareto_tradeoff.png
 │   ├── fig3_dual_drug_synergy.png
-│   └── fig4_stage1_and_clinical_alignment.png
+│   ├── fig4_stage1_and_clinical_alignment.png
+│   └── fig5_replicate_validation.png
 ├── results/
 │   ├── turritopsis_drug_screen.json
-│   └── turritopsis_drug_lfcs.npz
+│   ├── turritopsis_drug_lfcs.npz
+│   └── replicate_validation_n5.json
 ├── data/
-│   └── gse151511_processed.npz    # 전처리된 임상 CAR-T 코호트 Pseudobulk (CR/PD)
+│   └── gse151511_processed.npz    # cart-vs-cellgemma/src/prepare_cart_data.py로 전처리된 임상 코호트 (CR/PD)
 ├── pyproject.toml
 ├── uv.lock
 └── README.md

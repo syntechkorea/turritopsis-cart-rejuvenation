@@ -1,0 +1,538 @@
+{
+  "n_replicates": 5,
+  "temperature": 0.7,
+  "summary": {
+    "Idelalisib + Vorinostat": {
+      "role": "PI3Kd + HDACi Synergy (1.0 + 0.5 uM)",
+      "n": 5,
+      "cos_mean": 0.1048,
+      "cos_sd": 0.033,
+      "mem_mean": -0.0013,
+      "mem_sd": 0.005,
+      "exh_mean": 0.0064,
+      "exh_sd": 0.012,
+      "cyto_mean": 0.0278,
+      "cyto_sd": 0.0564,
+      "rejuv_mean": -0.0078,
+      "rejuv_sd": 0.0163,
+      "s1_mean": 21.0,
+      "s1_sd": 8.89,
+      "runs": [
+        {
+          "rep": 1,
+          "elapsed_sec": 33.69,
+          "top_up_5": [
+            "CLEC2B",
+            "IDO1",
+            "C1QB",
+            "RRM2B",
+            "MYBPH"
+          ],
+          "top_down_5": [
+            "IL32",
+            "RGCC",
+            "MT-ATP8",
+            "ANXA2",
+            "S100A10"
+          ],
+          "clinical_reversal_cosine": 0.1281,
+          "clinical_reversal_pearson": 0.1238,
+          "delta_memory": -0.0,
+          "delta_exhaustion": -0.0001,
+          "delta_cytotoxicity": 0.0141,
+          "delta_trm": 0.0298,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": 0.0001,
+          "sweetspot_score": 0.0072,
+          "stage1_concordant": 38,
+          "stage1_discordant": 21,
+          "stage1_net_reversal": 17
+        },
+        {
+          "rep": 2,
+          "elapsed_sec": 13.12,
+          "top_up_5": [
+            "CXCL13",
+            "NKG7",
+            "PRF1",
+            "GZMH",
+            "GZMB"
+          ],
+          "top_down_5": [
+            "LTB",
+            "OAZ1",
+            "CISH",
+            "UCP2",
+            "CCNI"
+          ],
+          "clinical_reversal_cosine": 0.1277,
+          "clinical_reversal_pearson": 0.1259,
+          "delta_memory": -0.0102,
+          "delta_exhaustion": 0.0224,
+          "delta_cytotoxicity": 0.1281,
+          "delta_trm": -0.0022,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": -0.0326,
+          "sweetspot_score": 0.0315,
+          "stage1_concordant": 33,
+          "stage1_discordant": 11,
+          "stage1_net_reversal": 22
+        },
+        {
+          "rep": 3,
+          "elapsed_sec": 33.08,
+          "top_up_5": [
+            "PPP1R9B",
+            "PEA15",
+            "LRRC8A",
+            "TPST2",
+            "SCOC"
+          ],
+          "top_down_5": [
+            "HSPE1",
+            "CAPG",
+            "S100A4",
+            "SRRM2",
+            "PDCD6IP"
+          ],
+          "clinical_reversal_cosine": 0.0998,
+          "clinical_reversal_pearson": 0.0953,
+          "delta_memory": 0.0023,
+          "delta_exhaustion": -0.0057,
+          "delta_cytotoxicity": -0.003,
+          "delta_trm": 0.0016,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": 0.0079,
+          "sweetspot_score": 0.0064,
+          "stage1_concordant": 60,
+          "stage1_discordant": 24,
+          "stage1_net_reversal": 36
+        },
+        {
+          "rep": 4,
+          "elapsed_sec": 34.63,
+          "top_up_5": [
+            "TRBV7-2",
+            "MAOB",
+            "PIEZO1",
+            "ST8SIA1",
+            "LCN2"
+          ],
+          "top_down_5": [
+            "RPL28",
+            "RPL10",
+            "TUBA1B",
+            "CD52",
+            "RPS4X"
+          ],
+          "clinical_reversal_cosine": 0.0495,
+          "clinical_reversal_pearson": 0.0453,
+          "delta_memory": 0.0012,
+          "delta_exhaustion": -0.0001,
+          "delta_cytotoxicity": 0.0,
+          "delta_trm": -0.0022,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": 0.0013,
+          "sweetspot_score": 0.0013,
+          "stage1_concordant": 30,
+          "stage1_discordant": 14,
+          "stage1_net_reversal": 16
+        },
+        {
+          "rep": 5,
+          "elapsed_sec": 7.46,
+          "top_up_5": [
+            "RGS1",
+            "CXCL13",
+            "HSPA1A",
+            "SMIM3",
+            "TBC1D4"
+          ],
+          "top_down_5": [
+            "CRIP1",
+            "S100A11",
+            "CISH",
+            "CXCR4",
+            "EMP3"
+          ],
+          "clinical_reversal_cosine": 0.1191,
+          "clinical_reversal_pearson": 0.1157,
+          "delta_memory": -0.0,
+          "delta_exhaustion": 0.0156,
+          "delta_cytotoxicity": 0.0,
+          "delta_trm": 0.0137,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": -0.0157,
+          "sweetspot_score": -0.0157,
+          "stage1_concordant": 22,
+          "stage1_discordant": 8,
+          "stage1_net_reversal": 14
+        }
+      ]
+    },
+    "Idelalisib (1 uM)": {
+      "role": "Single PI3Kd Comparator",
+      "n": 5,
+      "cos_mean": 0.061,
+      "cos_sd": 0.0556,
+      "mem_mean": 0.0134,
+      "mem_sd": 0.0133,
+      "exh_mean": 0.0331,
+      "exh_sd": 0.0328,
+      "cyto_mean": 0.0,
+      "cyto_sd": 0.0,
+      "rejuv_mean": -0.0198,
+      "rejuv_sd": 0.0395,
+      "s1_mean": -3.6,
+      "s1_sd": 11.48,
+      "runs": [
+        {
+          "rep": 1,
+          "elapsed_sec": 32.25,
+          "top_up_5": [
+            "CXCL13",
+            "CTLA4",
+            "MAL",
+            "ITM2A",
+            "CD247"
+          ],
+          "top_down_5": [
+            "CISH",
+            "RPS10",
+            "OST4",
+            "EIF4A1",
+            "SEC61G"
+          ],
+          "clinical_reversal_cosine": -0.0058,
+          "clinical_reversal_pearson": -0.0106,
+          "delta_memory": 0.0314,
+          "delta_exhaustion": 0.0357,
+          "delta_cytotoxicity": 0.0,
+          "delta_trm": 0.0158,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": -0.0044,
+          "sweetspot_score": -0.0043,
+          "stage1_concordant": 35,
+          "stage1_discordant": 26,
+          "stage1_net_reversal": 9
+        },
+        {
+          "rep": 2,
+          "elapsed_sec": 33.06,
+          "top_up_5": [
+            "CXCL13",
+            "IL21",
+            "TIGIT",
+            "CTLA4",
+            "HERPUD1"
+          ],
+          "top_down_5": [
+            "LTB",
+            "CISH",
+            "HNRNPF",
+            "TNFRSF4",
+            "EIF4A1"
+          ],
+          "clinical_reversal_cosine": 0.027,
+          "clinical_reversal_pearson": 0.0233,
+          "delta_memory": -0.0,
+          "delta_exhaustion": 0.089,
+          "delta_cytotoxicity": 0.0,
+          "delta_trm": 0.0798,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": -0.0891,
+          "sweetspot_score": -0.0891,
+          "stage1_concordant": 40,
+          "stage1_discordant": 51,
+          "stage1_net_reversal": -11
+        },
+        {
+          "rep": 3,
+          "elapsed_sec": 32.67,
+          "top_up_5": [
+            "RGS1",
+            "CXCL13",
+            "CXCR4",
+            "ZFP36L2",
+            "BTG1"
+          ],
+          "top_down_5": [
+            "LTB",
+            "CISH",
+            "OSM",
+            "IL2RA",
+            "IL32"
+          ],
+          "clinical_reversal_cosine": 0.0482,
+          "clinical_reversal_pearson": 0.0433,
+          "delta_memory": 0.0005,
+          "delta_exhaustion": 0.0139,
+          "delta_cytotoxicity": 0.0001,
+          "delta_trm": 0.0573,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": -0.0134,
+          "sweetspot_score": -0.0134,
+          "stage1_concordant": 46,
+          "stage1_discordant": 65,
+          "stage1_net_reversal": -19
+        },
+        {
+          "rep": 4,
+          "elapsed_sec": 31.5,
+          "top_up_5": [
+            "CXCL13",
+            "ITM2A",
+            "SLA",
+            "DUSP4",
+            "SPOCK2"
+          ],
+          "top_down_5": [
+            "GPX4",
+            "EMP3",
+            "LGALS1",
+            "LGALS3",
+            "S100A6"
+          ],
+          "clinical_reversal_cosine": 0.125,
+          "clinical_reversal_pearson": 0.1201,
+          "delta_memory": 0.0189,
+          "delta_exhaustion": 0.0174,
+          "delta_cytotoxicity": 0.0,
+          "delta_trm": 0.0207,
+          "foxo1_lfc": 0.1757,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": 0.0015,
+          "sweetspot_score": 0.0015,
+          "stage1_concordant": 55,
+          "stage1_discordant": 57,
+          "stage1_net_reversal": -2
+        },
+        {
+          "rep": 5,
+          "elapsed_sec": 32.9,
+          "top_up_5": [
+            "IFITM1",
+            "CXCL13",
+            "IL7R",
+            "SELPLG",
+            "GZMK"
+          ],
+          "top_down_5": [
+            "ENO1",
+            "SLC25A3",
+            "LGALS3",
+            "VIM",
+            "S100A6"
+          ],
+          "clinical_reversal_cosine": 0.1107,
+          "clinical_reversal_pearson": 0.1054,
+          "delta_memory": 0.016,
+          "delta_exhaustion": 0.0094,
+          "delta_cytotoxicity": 0.0,
+          "delta_trm": 0.0166,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": 0.0066,
+          "sweetspot_score": 0.0066,
+          "stage1_concordant": 29,
+          "stage1_discordant": 24,
+          "stage1_net_reversal": 5
+        }
+      ]
+    },
+    "Vorinostat (5 uM)": {
+      "role": "High-Dose SAHA Collapse Comparator",
+      "n": 5,
+      "cos_mean": 0.0233,
+      "cos_sd": 0.0307,
+      "mem_mean": -0.0071,
+      "mem_sd": 0.0095,
+      "exh_mean": 0.0194,
+      "exh_sd": 0.0258,
+      "cyto_mean": 0.1376,
+      "cyto_sd": 0.1219,
+      "rejuv_mean": -0.0265,
+      "rejuv_sd": 0.0307,
+      "s1_mean": 5.4,
+      "s1_sd": 15.82,
+      "runs": [
+        {
+          "rep": 1,
+          "elapsed_sec": 32.23,
+          "top_up_5": [
+            "GNLY",
+            "VCAM1",
+            "PRF1",
+            "NKG7",
+            "GZMH"
+          ],
+          "top_down_5": [
+            "LTB",
+            "TUBA1B",
+            "TMSB10",
+            "VIM",
+            "RPL4"
+          ],
+          "clinical_reversal_cosine": 0.0601,
+          "clinical_reversal_pearson": 0.056,
+          "delta_memory": -0.0095,
+          "delta_exhaustion": 0.0628,
+          "delta_cytotoxicity": 0.2377,
+          "delta_trm": 0.0098,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": -0.0723,
+          "sweetspot_score": 0.0466,
+          "stage1_concordant": 64,
+          "stage1_discordant": 63,
+          "stage1_net_reversal": 1
+        },
+        {
+          "rep": 2,
+          "elapsed_sec": 31.46,
+          "top_up_5": [
+            "HSPA1A",
+            "HSPA6",
+            "DNAJB1",
+            "HSPH1",
+            "IER5"
+          ],
+          "top_down_5": [
+            "TMSB10",
+            "GAPDH",
+            "LTB",
+            "RPS4X",
+            "PPIA"
+          ],
+          "clinical_reversal_cosine": 0.0181,
+          "clinical_reversal_pearson": 0.0123,
+          "delta_memory": -0.0032,
+          "delta_exhaustion": -0.0001,
+          "delta_cytotoxicity": 0.0097,
+          "delta_trm": -0.0022,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": -0.003,
+          "sweetspot_score": 0.0018,
+          "stage1_concordant": 58,
+          "stage1_discordant": 58,
+          "stage1_net_reversal": 0
+        },
+        {
+          "rep": 3,
+          "elapsed_sec": 32.65,
+          "top_up_5": [
+            "LCP1",
+            "GZMK",
+            "CALCOCO2",
+            "LPIN1",
+            "SCLT1"
+          ],
+          "top_down_5": [
+            "GAPDH",
+            "LTB",
+            "RPL4",
+            "ENO1",
+            "GSTK1"
+          ],
+          "clinical_reversal_cosine": 0.0267,
+          "clinical_reversal_pearson": 0.0203,
+          "delta_memory": -0.0,
+          "delta_exhaustion": -0.0001,
+          "delta_cytotoxicity": -0.001,
+          "delta_trm": 0.0017,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": 0.0001,
+          "sweetspot_score": -0.0004,
+          "stage1_concordant": 54,
+          "stage1_discordant": 35,
+          "stage1_net_reversal": 19
+        },
+        {
+          "rep": 4,
+          "elapsed_sec": 33.44,
+          "top_up_5": [
+            "CRTAM",
+            "GZMK",
+            "HLA-DMA",
+            "DUSP2",
+            "NKG7"
+          ],
+          "top_down_5": [
+            "LTB",
+            "ENO1",
+            "TUBA1B",
+            "FTL",
+            "RPS8"
+          ],
+          "clinical_reversal_cosine": -0.0239,
+          "clinical_reversal_pearson": -0.0267,
+          "delta_memory": -0.0,
+          "delta_exhaustion": 0.0144,
+          "delta_cytotoxicity": 0.2169,
+          "delta_trm": -0.0158,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": -0.0144,
+          "sweetspot_score": 0.0941,
+          "stage1_concordant": 52,
+          "stage1_discordant": 68,
+          "stage1_net_reversal": -16
+        },
+        {
+          "rep": 5,
+          "elapsed_sec": 32.2,
+          "top_up_5": [
+            "TRBV7-9",
+            "GNLY",
+            "NKG7",
+            "ZNF683",
+            "KLRD1"
+          ],
+          "top_down_5": [
+            "LTB",
+            "S100A11",
+            "RPLP0",
+            "GSTK1",
+            "TAGLN2"
+          ],
+          "clinical_reversal_cosine": 0.0355,
+          "clinical_reversal_pearson": 0.0345,
+          "delta_memory": -0.0226,
+          "delta_exhaustion": 0.0201,
+          "delta_cytotoxicity": 0.2248,
+          "delta_trm": 0.0285,
+          "foxo1_lfc": 0.0058,
+          "tcf7_lfc": -0.0001,
+          "rejuv_score": -0.0427,
+          "sweetspot_score": 0.0697,
+          "stage1_concordant": 63,
+          "stage1_discordant": 40,
+          "stage1_net_reversal": 23
+        }
+      ]
+    }
+  },
+  "stat_tests": {
+    "Combo_vs_Idelalisib (1 uM)": {
+      "p_cos_welch": 0.1764,
+      "p_mem_welch": 0.06746,
+      "p_rejuv_welch": 0.55713,
+      "p_stage1_welch": 0.00595
+    },
+    "Combo_vs_Vorinostat (5 uM)": {
+      "p_cos_welch": 0.00375,
+      "p_mem_welch": 0.27921,
+      "p_rejuv_welch": 0.27462
+    }
+  }
+}
