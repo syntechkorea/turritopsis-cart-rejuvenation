@@ -42,33 +42,39 @@
 
 ## 핵심 결과 요약
 
-| 평가 항목 | 대표 조건 | 핵심 수치 | 해석 |
+> **전체 규모**: 임상 비반응 CAR-T(`GSE151511`, 32,460세포) 대상 **총 100회 로컬 CellGemma 가상 섭동** + EMBL-EBI **AlphaFold Kinome 3D 인산화 분석(12종 조절 단백질, 214개 부위)**
+
+| 검증 계층 | 대표 조건 / 발견 | 핵심 수치 | 해석 |
 | :--- | :--- | :--- | :--- |
-| **임상 전환 & 기억 상승 1위** | `Idelalisib (1 uM) + Vorinostat (0.5 uM)` | `cos = +0.1214`, `ΔMem = +0.0563`, `ΔCyto = 0.0000` | 베이스라인 대비 임상 전환 2.65배, 단독 합산 대비 2.2배 초가산 시너지, 살상력 손실 없음 |
-| **Stage 1 순위 1·2위** | `MK-2206 + SAHA` · `Trametinib + SAHA` | `Stage1Net = +42` (1위), `+35` (2위) | 디코더를 배제한 순위 지표에서도 신호 억제 + SAHA 2중 조합이 최상위 |
-| **SAHA 적정 농도 창** | `Vorinostat` (`0.1 / 1.0 / 5.0 uM`) | `1.0 uM`: `ΔMem +0.0244` → `5.0 uM`: `−0.0224` | `1.0 uM`에서 정점을 찍고 `5.0 uM` 고농도에서는 기억 프로그램이 오히려 붕괴 |
-| **선택적 HDAC1/3i 우위** | `Entinostat (1 uM)` vs `Vorinostat (1 uM)` | `Entinostat`: `ΔMem +0.0303`, `ΔExh −0.0001` | 범용 HDACi와 달리 탈진 마커 상승 없이 단일 약물 최고 기억 증가 |
-| **살상력·탈진 균형 1위** | `Ipatasertib (1 uM)` | `SweetSpot = +0.0683` (`ΔExh −0.0128`, `ΔCyto +0.1111`) | 탈진 감소폭 최대, 항암 살상 시그니처 상승 동반 |
+| **20종 음성대조 귀무분포** | `Idelalisib + Vorinostat` (`n = 5`) vs 무관 FDA 약물 20종 | `cos = +0.1048` (`P = 0.0176`) · `Stage 1 = +21.0` (`P = 0.0446`) | 단일 약물 전체는 귀무 미달(`P = 0.347`); 2중 병용만 통계적 벽 돌파 |
+| **개별 환자 LOPO 일반화** | `Trametinib + Vorinostat` · `Idelalisib + Vorinostat` | **4/4명 전원 양성** (`Tram+SAHA Stage 1 +33.8` vs 아스피린 `−25.8`, `P = 0.0165`) | 평균 1개가 아닌 실제 비반응 환자 4명(`ac03·04·11·22`) 전반에서 재현 |
+| **순차 2단계 투여 순서 법칙** | `Idelalisib → Entinostat` · `Idelalisib → Vorinostat` | `Idel→Ent`: **`ΔMem = +0.0662`**, `ΔExh = −0.0003` (전체 100회 최고) | PI3Kδ 선처리 후 HDACi 투여 시 역순 대비 기억 상승 **6.7배** |
+| **AlphaFold Kinome 3D 허브** | `FOXO1(T24/S256/S319/S325)` · `CK2α(CSNK2A1)` | `AKT1/2/3 (0.49–0.65)` · `GSK3B S325 (0.51)` · `CK2→HDAC1/2/3 (0.68–0.73)` | `FOXO1` 핵 배출 계층 및 Class I HDAC·`TOX S220` 통합 허브 규명 |
+| **Kinome → CellGemma 폐루프** | `Idelalisib → CHIR-99021` · `Idelalisib → Silmitasertib` | `Idel→CHIR`: `ΔMem +0.0500`, **`ΔExh −0.0134`** · `Idel→Silm`: `cos +0.0984` | 하류 키나아제 단독 처치는 귀무 미달; PI3Kδ 선처리 시 시너지 재현 |
+| **초기 농도 창 & 동시 1위** | `Vorinostat (1 vs 5 uM)` · `Idelalisib + Entinostat` | `SAHA 1 uM (+0.0244) → 5 uM (−0.0224)` · `Idel+Ent cos = +0.1287` | 범용 SAHA의 고농도 기억 붕괴 확인 및 전체 최고 임상 코사인(귀무 2.16배) |
 
 ---
 
-## 파이프라인 개요
+## 파이프라인 개요 (Multi-Scale Closed-Loop, 총 100회 추론)
 
 ```mermaid
 flowchart LR
-    A["임상 비반응 CAR-T<br/>GSE151511 PD (19,277 cells)"] --> B["RDKit SMILES 정규화<br/>9종 약물 · 3농도 · 3조합"]
-    B --> C["Stage 1: CellGemma E4B<br/>MLX 8-bit (+GENE/−GENE)"]
-    C --> D["Stage 2: Tahoe Decoder<br/>연속 LFC 복원 (18,238 genes)"]
-    D --> E["Pareto Trade-Off 평가<br/>Memory↑ · Exh↓ · Cyto 유지"]
-    E --> F["Stage 1·2 교차 검증<br/>최적 약물·조합 선별"]
+    A["임상 CAR-T scRNA-seq<br/>GSE151511 (CR 4 · PD 4<br/>32,460 cells)"] --> B["초기 18조건 스크리닝<br/>RDKit SMILES · 농도 창<br/>Pareto Trade-Off (Fig 1–4)"]
+    B --> C["통계·일반화 검증 (64회)<br/>n=5 반복 · 20종 귀무분포<br/>PD 4명 LOPO · 순차 2단계 (Fig 5–6)"]
+    A --> D["AlphaFold Kinome 3D<br/>12종 CAR-T 조절 단백질<br/>214개 Ser/Thr 인산화 지도"]
+    D --> E["신규 키나아제 도출<br/>CK2α · GSK3β · CK1ε · SGK1"]
+    E --> F["폐루프 CellGemma 검증 (18회)<br/>단독 vs PI3Kδ 선처리 순차 병용<br/>(Fig 7 · 총 100회 완료)"]
+    C --> F
+    F --> G["Nature 스타일 벡터 PDF<br/>Top 3 Wet-Lab 검증안"]
 ```
 
-- **임상 기준 세포**: `GSE151511` (Deng et al., *Nature Medicine* 2020) 3개월 질병진행(PD) 환자 4명(19,277개 CAR-T 세포)의 Pseudobulk와 임상 구제 방향 벡터(`CR − PD`)를 사용했습니다.
-- **약물 입력 규격**: PubChem 공식 구조를 RDKit Canonical Isomeric SMILES로 정규화하고 농도(`uM`)를 명시해 CellGemma 공식 소분자 프롬프트와 `decoders/tahoe/` 3층 MLP 디코더에 입력했습니다.
-- **스크리닝 구성 (총 18조건)**:
-  - **농도-반응 패널 (9조건)**: `Vorinostat (SAHA)`, `MK-2206 (AKT)`, `Trametinib (MEK)` × `0.1 / 1.0 / 5.0 uM`
-  - **단일 약물 확장 패널 (6조건, `1.0 uM`)**: `Idelalisib (PI3Kδ)`, `Ipatasertib (AKT)`, `Sirolimus (Rapamycin)`, `Entinostat (HDAC1/3)`, `Decitabine (DNMT)`, `Lonafarnib (RAS)`
-  - **2중 약물 조합 (3조건)**: `MK-2206 + SAHA`, `Idelalisib + SAHA`, `Trametinib + SAHA` (`1.0 uM + 0.5 uM`)
+- **임상 기준 코호트**: `GSE151511` (Deng et al., *Nature Medicine* 2020) 3개월 PET/CT 기준 완전관해(CR 4명) vs 질병진행(PD 4명, 19,277개 CAR-T 세포)의 Pseudobulk 및 개별 환자 벡터(`ac03`, `ac04`, `ac11`, `ac22`)를 18,238개 단백질 코딩 유전자에 정렬했습니다.
+- **Layer 1 — CellGemma 전사체 섭동 (총 100회 로컬 추론)**:
+  - **초기 스크린 (18회)**: 9종 후보 약물 × 농도 스윕(`0.1 / 1.0 / 5.0 uM`) + 2중 병용 3종 (`run_drug_screen.py`)
+  - **확률적 반복 검증 (15회)**: 핵심 3조건 × `n = 5` 독립 반복 (`run_replicates.py`)
+  - **통계·일반화 보강 (49회)**: 무관 FDA 약물 20종 귀무분포 + PD 4명 개별 LOPO(20회) + 분포 내 순차 2단계 및 `Idelalisib + Entinostat`(9회) (`run_biorxiv_validation.py`)
+  - **AlphaFold Kinome 폐루프 (18회)**: 구조 도출 억제제 4종 단독 + `Idelalisib` 순차/동시 병용 + `Umbralisib`/`Silmitasertib` `n = 5` 반복 (`run_kinome_closed_loop.py`)
+- **Layer 2 — EMBL-EBI AlphaFold Kinome 3D 인산화 분석**: `alphafold.ebi.ac.uk/api/kinase-annotations` (CC BY-NC 4.0)에서 CAR-T 기억(`FOXO1`, `TCF7`, `LEF1`, `BACH2`) · 후성유전(`HDAC1/2/3`, `TET2`) · 탈진(`PRDM1`, `NR4A3`, `EGR2`, `TOX`) 조절 단백질 12종의 214개 인산화 부위를 구조적으로 매핑했습니다 (`analyze_alphafold_kinome.py`).
 
 ---
 
@@ -183,13 +189,14 @@ flowchart LR
 
 ---
 
-## 한계점과 Wet-lab 검증 계획
+## 한계점과 Phase 2 Wet-lab 검증 계획
 
-| 확인된 한계 | 원인 | Wet-lab 검증 계획 |
+| 확인된 한계 | 원인 | 후속 Phase 2 Wet-lab 검증 설계 |
 | :--- | :--- | :--- |
-| **Tahoe 디코더와 일차 T세포의 도메인 차이** | `decoders/tahoe/`는 암세포주 약물 스크린으로 학습되어 일차 인간 T세포와 발현 스케일이 다름 | Stage 2 수치에만 의존하지 않고 디코더 독립 지표(`Stage1Net`)로 교차 확인했으며, 향후 일차 T세포 약물 스크린 데이터로 전용 디코더 재학습 필요 |
-| **펄스 처리 및 세척(Wash-out) 동역학 미반영** | 실제 CAR-T 배양에서는 약물을 짧게 노출한 뒤 세척해 살상력을 회복시키는 프로토콜이 핵심 | 만성 항원 자극으로 탈진시킨 인간 CD19 CAR-T에 `Idelalisib + 저농도 SAHA` 또는 `Entinostat`을 48시간 처리 후 세척 → FACS(`FOXO1` 핵 전위, `TCF7`, `CCR7`, `PD-1`) 및 종양 살상력 확인 |
-| **범용 HDACi(`SAHA`)의 고농도 독성** | `Vorinostat 5 uM` 조건에서 기억 시그니처 하락과 탈진 마커 상승이 예측됨 | 범용 SAHA 대신 탈진 유발이 없었던 선택적 HDAC1/3 억제제(`Entinostat`)와 `Idelalisib` / `Ipatasertib` 조합으로 후속 스크리닝 확장 |
+| **실험적(Wet-lab) 검증 부재** | 전사체(CellGemma)와 3D 인산화 예측(AlphaFold Kinome)만으로는 실제 FOXO1 핵 전위·표면 CAR 안정성·종양 살상력을 직접 입증할 수 없음 | 4회 반복 NALM6 자극으로 탈진시킨 일차 인간 CD19-28z/BBz CAR-T에 Top 3 순차 처방(`Idelalisib → Entinostat`, `Idelalisib → CHIR-99021`, `Idelalisib → Silmitasertib`) 48h 펄스 처리 → 24h 세척 후 웨스턴블롯(`p-FOXO1 T24/S256/S325`, `p-HDAC3 S424`), 이미징 유세포분석(FOXO1 핵 전위), ATAC-seq, IncuCyte 연속 살상력 및 NSG 마우스 검증 |
+| **단일 임상 코호트 (`GSE151511`)** | 현재 벤치마크가 LBCL 8명 코호트에 기반함 | 향후 고형암·자가면역 질환 CAR-T 공개 scRNA-seq 코호트 2~3종으로 교차 검증 확장 |
+| **Tahoe 디코더 도메인 차이** | `decoders/tahoe/`가 암세포주 스크린으로 학습되어 좁은 9개 T세포 마커 평균에서 반복 간 희소성 편차 발생 | 디코더 독립 `Stage 1` 순일치도 및 20종 귀무분포로 보완했으며, 향후 일차 인간 T세포 약물 스크린 데이터로 전용 디코더 미세조정 필요 |
+| **세척(Wash-out) 동역학 미반영** | 단일 시점 모델은 일시적 약물 노출 후 세척 시 살상력 회복 동역학을 직접 반영하지 못함 | 위 48h 순차 펄스 + 24h 세척 프로토콜에서 역순 투여 및 DMSO 대조군과 직접 비교 |
 
 ---
 
@@ -230,11 +237,23 @@ git clone https://github.com/syntechkorea/turritopsis-cart-rejuvenation.git
 cd turritopsis-cart-rejuvenation
 uv sync
 
-# 1) 18개 약물·농도·조합 CellGemma 가상 스크리닝 실행
+# 1) 초기 18개 약물·농도·조합 CellGemma 가상 스크리닝 + n=5 반복 검증
 uv run python src/run_drug_screen.py
+uv run python src/run_replicates.py
 
-# 2) 핵심 Figure 4장 재생성
+# 2) 통계 보강 검증 (20종 음성대조 귀무분포 · PD 4명 LOPO · 순차 2단계 추론)
+uv run python src/run_biorxiv_validation.py
+
+# 3) EMBL-EBI AlphaFold Kinome 3D 인산화 분석 & 폐루프 CellGemma 검증
+uv run python src/analyze_alphafold_kinome.py
+uv run python src/run_kinome_closed_loop.py
+
+# 4) 전체 Figure 1–7 (300 DPI PNG + 벡터 SVG) 및 영문 Nature 스타일 PDF 재생성
 uv run python src/generate_figures.py
+uv run python src/generate_fig5.py
+uv run python src/generate_fig6.py
+uv run python src/generate_fig7.py
+uv run python manuscript/build_manuscripts.py
 ```
 
 ---
