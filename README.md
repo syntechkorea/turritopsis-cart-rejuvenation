@@ -2,14 +2,15 @@
 
 # Turritopsis-CAR-T Functional Reprogramming
 
-**홍해파리(*Turritopsis dohrnii*, *Cell* 2026)의 역발달 기전을 바탕으로, 탈진된 인간 CAR-T의 기억 표현형을 되살리는 저분자 약물·농도·조합을 CellGemma로 가상 스크리닝**
+**홍해파리(*Turritopsis dohrnii*, *Cell* 2026)의 역발달 기전을 바탕으로, AlphaFold Kinome(3D 인산화 신호) × CellGemma(단일세포 전사체, 총 100회 추론) 폐루프 파이프라인으로 탈진 인간 CAR-T의 약물 기반 부분 재프로그래밍 전략을 탐색·검증**
 
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Model](https://img.shields.io/badge/Model-CellGemma_E4B_(MLX)-0F766E?style=flat-square)](https://huggingface.co/google/cellgemma-e4b)
+[![Preprint PDF (EN)](https://img.shields.io/badge/Preprint_PDF_(EN)-Nature_Style_(8p)-8C1D18?style=flat-square)](manuscript/Turritopsis_CART_Rejuvenation_Nature_EN.pdf)
+[![Model](https://img.shields.io/badge/CellGemma-E4B_(MLX)-0F766E?style=flat-square)](https://huggingface.co/google/cellgemma-e4b)
+[![Kinome](https://img.shields.io/badge/AlphaFold_Kinome-214_Phosphosites-1D4ED8?style=flat-square)](https://alphafold.ebi.ac.uk/)
 [![Chemistry](https://img.shields.io/badge/RDKit-Canonical_SMILES-D97706?style=flat-square)](https://www.rdkit.org/)
 [![Dataset](https://img.shields.io/badge/Dataset-GSE151511_(Nature_Medicine_2020)-4F46E5?style=flat-square)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151511)
 
-[연구 배경](#연구-배경-홍해파리-역발달에서-car-t-재프로그래밍으로) · [핵심 결과](#핵심-결과-요약) · [파이프라인](#파이프라인-개요) · [농도-반응](#농도-반응-및-trade-off-분석) · [조합 시너지](#2중-약물-조합-시너지) · [반복 검증](#반복-재현성-검증-n5-및-유전자-근거) · [한계 및 검증](#한계점과-wet-lab-검증-계획) · [실행 방법](#환경-설정-및-재현)
+[Preprint PDF](manuscript/Turritopsis_CART_Rejuvenation_Nature_EN.pdf) · [연구 배경](#연구-배경-홍해파리-역발달에서-car-t-재프로그래밍으로) · [핵심 결과](#핵심-결과-요약) · [농도·Trade-Off](#농도-반응-및-trade-off-분석) · [2중 시너지](#2중-약물-조합-시너지) · [귀무분포·환자·순차 검증](#통계적-귀무분포-개별-환자-일반화-및-순차-투여-검증) · [AlphaFold Kinome 폐루프](#alphafold-kinome-3d-인산화-지도-및-폐루프-검증) · [실행 방법](#환경-설정-및-재현)
 
 </div>
 
@@ -149,6 +150,39 @@ flowchart LR
 
 ---
 
+## 통계적 귀무분포, 개별 환자 일반화 및 순차 투여 검증
+
+> 검증 스크립트: [`src/run_biorxiv_validation.py`](src/run_biorxiv_validation.py) · 결과 JSON: [`results/biorxiv_validation.json`](results/biorxiv_validation.json)
+
+<p align="center">
+  <img src="figures/fig6_biorxiv_validation.png" alt="20종 음성대조 귀무분포, 개별 환자 LOPO 및 순차 2단계 추론" width="96%" />
+  <br />
+  <sub><b>Fig 6. 20종 음성대조 귀무분포, PD 환자 4명 개별 LOPO 일반화 및 순차 2단계 추론 검증.</b></sub>
+</p>
+
+1. **20종 무관 FDA 약물 음성대조 귀무분포 (`Module A`)**: `Aspirin`, `Acetaminophen`, `Ibuprofen`, `Caffeine` 등 비면역 약물 20종의 귀무 평균은 `cos = +0.0596 ± 0.0441`, `Stage 1 = +7.3 ± 17.5`였습니다. 단일 약물 패널 전체는 귀무분포를 넘지 못했으나(`Mann–Whitney P = 0.347`), `Idelalisib + Vorinostat` (`n = 5`)은 **임상 전환 코사인(`P = 0.0176`)**과 **Stage 1 순일치도(`P = 0.0446`)** 모두에서 통계적으로 유의하게 앞섰습니다.
+2. **PD 환자 4명 개별 Leave-One-Patient-Out 검증 (`Module B`)**: 평균 벡터(`pd_mean`)가 아닌 비반응 환자 4명(`ac03`, `ac04`, `ac11`, `ac22`) 각각에 독립 적용한 결과, `Trametinib + Vorinostat`은 **4/4명 전원 양성**(`Stage 1 +33.8 ± 23.8` vs 아스피린 `−25.8 ± 36.5`; 대응표본 `t`-검정 `P = 0.0165`), `Idelalisib + Vorinostat` 역시 **4/4명 양의 LOPO 코사인**을 달성했습니다.
+3. **분포 내(In-Distribution) 순차 2단계 단일 약물 추론 (`Module C`)**: 동시 프롬프트의 OOD 한계를 배제하기 위해 단일 약물 프롬프트만 2단계로 연속 적용한 결과, **PI3Kδ 선처리 순서 의존성**(`Idelalisib → Vorinostat` `ΔMemory = +0.0355, S1 = +33` vs 역순 `ΔMemory = +0.0053, S1 = −6`, 6.7배 차이)이 확인되었으며, 선택적 HDAC1/3 억제제 **`Idelalisib → Entinostat`**이 전체 100회 중 최고 `ΔMemory (+0.0662)`를 탈진 증가 없이(`ΔExhaustion = −0.0003`) 기록했습니다.
+
+---
+
+## AlphaFold Kinome 3D 인산화 지도 및 폐루프 검증
+
+> 구조 분석: [`src/analyze_alphafold_kinome.py`](src/analyze_alphafold_kinome.py) · 폐루프 검증: [`src/run_kinome_closed_loop.py`](src/run_kinome_closed_loop.py)
+
+<p align="center">
+  <img src="figures/fig7_alphafold_kinome_multiscale.png" alt="AlphaFold Kinome 3D 인산화 신호 지도 및 CellGemma 폐루프 검증" width="96%" />
+  <br />
+  <sub><b>Fig 7. AlphaFold Kinome 3D 키나아제–기질 인산화 지도(12종 CAR-T 조절 단백질, 214개 부위) 및 CellGemma 폐루프 검증.</b></sub>
+</p>
+
+- **3D 인산화 구조 검증**: EMBL-EBI AlphaFold Kinome에서 `FOXO1` 정규 AKT 핵 배출 부위(`T24: 0.65`, `S256: 0.54`, `S319: 0.49`)와 인접 `GSK3B` 핵 배출 잠금 부위(`S325: 0.51`, `very high` conf `3.14`)를 구조적으로 확인하고, `HDAC1/2/3` 효소 활성 스위치(`S421/S422/S424: 0.68–0.73`) 및 `TOX S220 (0.49)`을 동시 인산화하는 최상위 허브로 **`CSNK2A1 (CK2α)`**를 도출했습니다.
+- **폐루프 CellGemma 검증 (총 100회 완료)**: AlphaFold Kinome이 도출한 억제제 4종(`Silmitasertib`, `CHIR-99021`, `Umbralisib`, `GSK-650394`)은 단독 처치 시 20종 음성대조를 넘지 못했으나(`Silmitasertib P = 0.988`, `Umbralisib P = 0.756`), **PI3Kδ 선처리 순차 투여**에서는 극적인 전환이 재현되었습니다:
+  - **`Idelalisib → CHIR-99021`** *(PI3Kδ → GSK3β / FOXO1 S325 + Wnt)*: `cos = +0.0888`, **`ΔMemory = +0.0500`**, **`ΔExhaustion = −0.0134`** (전체 병용 최대 탈진 감소)
+  - **`Idelalisib → Silmitasertib`** *(PI3Kδ → CK2 / HDAC1–3 + TOX 허브)*: 단독 `cos = +0.0072` → 순차 **`cos = +0.0984`**, `Stage 1 = +16`, `ΔExhaustion = −0.0003`
+
+---
+
 ## 한계점과 Wet-lab 검증 계획
 
 | 확인된 한계 | 원인 | Wet-lab 검증 계획 |
@@ -162,25 +196,24 @@ flowchart LR
 ## 저장소 구조
 
 ```text
+├── manuscript/
+│   ├── Turritopsis_CART_Rejuvenation_Nature_EN.pdf  # 영문 Nature 스타일 Preprint PDF (8쪽, 벡터 Figure)
+│   └── build_manuscripts.py                         # 재현 가능한 PDF 조판 스크립트
 ├── src/
-│   ├── cellgemma_drug_engine.py   # RDKit SMILES + MLX Stage 1 + Tahoe ExpressionDecoder 엔진
-│   ├── run_drug_screen.py         # 18개 약물·농도·조합 가상 스크리닝 스크립트
-│   ├── run_replicates.py          # 핵심 3조건 n=5 반복 재현성 및 통계 검증
-│   ├── generate_figures.py        # 농도-반응 · Pareto · 시너지 · 순위 Figure 1~4 생성
-│   └── generate_fig5.py           # n=5 반복 검증 에러바 Figure 5 생성
-├── figures/
-│   ├── graphical_abstract.jpg     # Turritopsis-CAR-T 3단 그래픽 초록
-│   ├── fig1_dose_response_curves.png
-│   ├── fig2_pareto_tradeoff.png
-│   ├── fig3_dual_drug_synergy.png
-│   ├── fig4_stage1_and_clinical_alignment.png
-│   └── fig5_replicate_validation.png
-├── results/
-│   ├── turritopsis_drug_screen.json
-│   ├── turritopsis_drug_lfcs.npz
-│   └── replicate_validation_n5.json
+│   ├── cellgemma_drug_engine.py     # RDKit SMILES + MLX Stage 1 + Tahoe ExpressionDecoder 엔진
+│   ├── run_drug_screen.py           # 18개 약물·농도·조합 가상 스크리닝 스크립트
+│   ├── run_replicates.py            # 핵심 3조건 n=5 반복 재현성 및 통계 검증
+│   ├── run_biorxiv_validation.py    # 20종 귀무분포 · PD 4명 LOPO · 순차 2단계 추론 검증
+│   ├── analyze_alphafold_kinome.py  # EMBL-EBI AlphaFold Kinome 12종 기질 3D 인산화 분석
+│   ├── run_kinome_closed_loop.py    # AlphaFold Kinome 도출 키나아제 억제제 CellGemma 폐루프 검증
+│   ├── generate_figures.py          # Figure 1~4 생성 (PNG + Vector SVG)
+│   ├── generate_fig5.py             # Figure 5 생성 (n=5 반복 검증)
+│   ├── generate_fig6.py             # Figure 6 생성 (귀무분포 · LOPO · 순차 투여)
+│   └── generate_fig7.py             # Figure 7 생성 (AlphaFold Kinome × CellGemma 멀티스케일)
+├── figures/                         # Graphical Abstract + Figure 1~7 (PNG & Vector SVG)
+├── results/                         # 전체 100회 CellGemma + AlphaFold Kinome 원시 JSON/NPZ
 ├── data/
-│   └── gse151511_processed.npz    # cart-vs-cellgemma/src/prepare_cart_data.py로 전처리된 임상 코호트 (CR/PD)
+│   └── gse151511_processed.npz      # GSE151511 임상 코호트 (CR/PD 8명, 32,460세포)
 ├── pyproject.toml
 ├── uv.lock
 └── README.md
@@ -208,10 +241,11 @@ uv run python src/generate_figures.py
 
 ## 참고문헌 & 작성자
 
-- **Life-Cycle Reversal**: Rogaev, E. et al. (2026). *Turritopsis dohrnii* life-cycle reversal via RAS/PI3K–AKT inhibition, FoxO activation, and epigenetic remodeling. **Cell** (Dec 2026).
-- **CAR-T Memory Regulator**: Doan, A. E., Mueller, K. P., Chen, A. Y., ..., Jung, I.-Y. et al. (2024). *FOXO1 is a master regulator of memory programming in CAR T cells.* **Nature**, 629, 211–218.
-- **MEK Inhibition & T_SCM**: Verma, V. et al. (2020). *MEK inhibition reprograms CD8+ T lymphocytes into memory stem cells with potent antitumor effects.* **Nature Immunology**, 22, 53–66.
-- **CAR-CellGemma & Base Model**: Wang, Azizi, Baker, June, et al. (2026). *Single-cell perturbation and outcome prediction in CAR-T therapy with CAR-CellGemma* & [`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b) (Google DeepMind & University of Pennsylvania).
-- **Clinical Dataset**: Deng, Q. et al. (2020). **Nature Medicine**, 26, 1878–1887 (`GSE151511`).
+- **Life-Cycle Reversal**: Grigorenko, A. P., Gusev, F. E., Rogaev, E. I. et al. (2026). *Genome reprogramming drives life cycle reversal and organismal rejuvenation.* **Cell**. doi:`10.1016/j.cell.2026.10.048`
+- **CellGemma**: Wang, E., Mahmoudieh, P., June, C. H., Baker, D. J., Azizi, S. et al. (2026). *Predicting transcriptional responses to diverse perturbations with CellGemma.* **bioRxiv**. doi:`10.64898/2026.12.02.770332` ([`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b))
+- **AlphaFold Kinome**: Basu, S., Zielinski, M., Assael, Y., Curran, J., Nurse, P., Kohli, P. et al. (2026). *Structure-based prediction of kinase signalling across evolution.* **bioRxiv**. doi:`10.64898/2026.12.10.772706`
+- **CAR-T Memory Regulator**: Doan, A. E., Mueller, K. P., Chen, A. Y., ..., Jung, I.-Y. et al. (2024). *FOXO1 is a master regulator of memory programming in CAR T cells.* **Nature**, 629, 211–218. doi:`10.1038/s41586-024-07300-8`
+- **MEK Inhibition & T_SCM**: Verma, V. et al. (2021). *MEK inhibition reprograms CD8+ T lymphocytes into memory stem cells with potent antitumor effects.* **Nature Immunology**, 22, 53–66. doi:`10.1038/s41590-020-00818-9`
+- **Clinical Dataset**: Deng, Q. et al. (2020). **Nature Medicine**, 26, 1878–1887 (`GSE151511`). doi:`10.1038/s41591-020-1061-7`
 - **Related Repo**: [`syntechkorea/cart-vs-cellgemma`](https://github.com/syntechkorea/cart-vs-cellgemma) (CRISPR KO & Cytokine Engineering Virtual Screen).
-- **Author**: **구태우** ([@syntechkorea](https://github.com/syntechkorea)) — 가설 설계, RDKit SMILES 기반 로컬 CellGemma 약물 추론 파이프라인 구축, 농도-반응 및 Pareto Trade-Off 분석
+- **Author**: **구태우** ([@syntechkorea](https://github.com/syntechkorea)) — 가설 설계, AlphaFold Kinome 3D 인산화 분석, RDKit SMILES 기반 로컬 CellGemma 폐루프 파이프라인 구축 및 Nature 스타일 프리프린트 작성

@@ -13,7 +13,8 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "font.family": "sans-serif",
-    "font.sans-serif": ["Arial", "DejaVu Sans", "AppleGothic"],
+    "font.sans-serif": ["Arial", "DejaVu Sans", "Helvetica"],
+    "svg.fonttype": "none",
     "axes.edgecolor": "#cbd5e1",
     "axes.linewidth": 1.0,
     "axes.grid": True,
@@ -80,7 +81,8 @@ def make_fig1_dose_response(data: dict) -> None:
     ax2.legend(frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=8.5, loc="lower left")
 
     plt.tight_layout()
-    plt.savefig(FIG_DIR / "fig1_dose_response_curves.png", bbox_inches="tight")
+    plt.savefig(FIG_DIR / "fig1_dose_response_curves.png", bbox_inches="tight", dpi=300)
+    plt.savefig(FIG_DIR / "fig1_dose_response_curves.svg", bbox_inches="tight")
     plt.close()
 
 
@@ -155,7 +157,8 @@ def make_fig2_pareto(data: dict) -> None:
     ax.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=8.8)
 
     plt.tight_layout()
-    plt.savefig(FIG_DIR / "fig2_pareto_tradeoff.png", bbox_inches="tight")
+    plt.savefig(FIG_DIR / "fig2_pareto_tradeoff.png", bbox_inches="tight", dpi=300)
+    plt.savefig(FIG_DIR / "fig2_pareto_tradeoff.svg", bbox_inches="tight")
     plt.close()
 
 
@@ -216,7 +219,8 @@ def make_fig3_synergy(data: dict) -> None:
     ax2.legend(frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=8.8)
 
     plt.tight_layout()
-    plt.savefig(FIG_DIR / "fig3_dual_drug_synergy.png", bbox_inches="tight")
+    plt.savefig(FIG_DIR / "fig3_dual_drug_synergy.png", bbox_inches="tight", dpi=300)
+    plt.savefig(FIG_DIR / "fig3_dual_drug_synergy.svg", bbox_inches="tight")
     plt.close()
 
 
@@ -265,7 +269,8 @@ def make_fig4_rankings(data: dict) -> None:
     ax2.set_title("B. Top 10 by Stage 1 Rank Concordance", fontsize=10.8, fontweight="bold", pad=10)
 
     plt.tight_layout()
-    plt.savefig(FIG_DIR / "fig4_stage1_and_clinical_alignment.png", bbox_inches="tight")
+    plt.savefig(FIG_DIR / "fig4_stage1_and_clinical_alignment.png", bbox_inches="tight", dpi=300)
+    plt.savefig(FIG_DIR / "fig4_stage1_and_clinical_alignment.svg", bbox_inches="tight")
     plt.close()
 
 

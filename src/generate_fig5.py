@@ -11,7 +11,8 @@ from scipy.stats import ttest_ind
 
 plt.rcParams.update({
     "font.family": "sans-serif",
-    "font.sans-serif": ["Arial", "DejaVu Sans", "AppleGothic"],
+    "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
+    "svg.fonttype": "none",
     "axes.edgecolor": "#cbd5e1",
     "axes.linewidth": 1.0,
     "axes.grid": True,
@@ -89,7 +90,8 @@ def main() -> None:
     ax2.set_title("B. Decoder-Independent Stage 1 Synergy Reproducibility", fontsize=10.5, fontweight="bold", pad=10)
 
     plt.tight_layout()
-    plt.savefig("figures/fig5_replicate_validation.png", bbox_inches="tight")
+    plt.savefig("figures/fig5_replicate_validation.png", bbox_inches="tight", dpi=300)
+    plt.savefig("figures/fig5_replicate_validation.svg", bbox_inches="tight")
     plt.close()
     print("[Saved] figures/fig5_replicate_validation.png")
 

@@ -12,3 +12,7 @@ data/*.h5ad
 # OS & Secrets
 .DS_Store
 .env
+
+# Manuscript intermediates & local Korean PDF
+manuscript/*.html
+manuscript/*_KR.pdf
