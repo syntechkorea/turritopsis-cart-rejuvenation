@@ -1,4 +1,4 @@
-"""Generate Fig 6: BioRxiv Rigor Validation (3-Panel Publication Figure).
+"""Generate Fig 6: Empirical Null, Individual PD LOPO, and Sequential Two-Step Validation.
 
   Panel A: Empirical Null Distribution (20 FDA-approved Negative-Control small molecules)
            vs Turritopsis candidate panel and n=5 Lead Combination (Mann-Whitney U test).

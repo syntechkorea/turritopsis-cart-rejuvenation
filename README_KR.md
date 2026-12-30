@@ -6,7 +6,6 @@
 
 **홍해파리(*Turritopsis dohrnii*, *Cell* 2026)의 역발달 기전을 바탕으로, AlphaFold Kinome(3D 인산화 신호) × CellGemma(단일세포 전사체, 총 211회 추론) 폐루프 파이프라인으로 탈진 인간 CAR-T의 약물 기반 부분 재프로그래밍 전략을 탐색·검증**
 
-![Status](https://img.shields.io/badge/Preprint-Under_Review-8C1D18?style=flat-square)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--7651--2539-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0003-7651-2539)
 [![Model](https://img.shields.io/badge/CellGemma-E4B_(MLX)_×_211_Runs-0F766E?style=flat-square)](https://huggingface.co/google/cellgemma-e4b)
 [![Kinome](https://img.shields.io/badge/AlphaFold_Kinome-214_Phosphosites-1D4ED8?style=flat-square)](https://alphafold.ebi.ac.uk/)
@@ -65,7 +64,7 @@ flowchart LR
     A["탐색 코호트 GSE151511<br/>(Axi-cel 8명 · 32,460 cells)"] --> B["초기 스크린 & 귀무·LOPO<br/>18조건 · 20종 FDA 대조<br/>PD 4명 LOPO (82회, Fig 1–6)"]
     A --> C["AlphaFold Kinome 3D<br/>12종 CAR-T 조절 단백질<br/>214개 Ser/Thr 인산화 지도"]
     C --> D["폐루프 키나아제 억제제<br/>CK2α · GSK3β · CK1ε · SGK1<br/>(18회, Fig 7)"]
-    B --> E["SCIE 통계·외부 검증 (111회)<br/>11개 처방 n=5 BH-FDR<br/>10,000회 잔차 순열 · AUROC"]
+    B --> E["통계·외부 코호트 검증 (111회)<br/>11개 처방 n=5 BH-FDR<br/>10,000회 잔차 순열 · AUROC"]
     D --> E
     F["외부 코호트 GSE197268<br/>(30명 · 99,130 cells<br/>Axi-cel CD28z + Tisa-cel 4-1BBz)"] --> E
     E --> G["최우선 교차 코호트 후보<br/>Seq: Idelalisib → CHIR-99021<br/>+ Phase 2 Wet-Lab 프로토콜"]
@@ -77,7 +76,7 @@ flowchart LR
   1. 초기 18조건 스크리닝 (`run_drug_screen.py`, 18회) + 초기 3조건 `n = 5` 반복 (`run_replicates.py`, 15회)
   2. 20종 FDA 음성대조 귀무분포 + PD 4명 개별 LOPO + 순차 2단계 초회 검증 (`run_biorxiv_validation.py`, 49회)
   3. AlphaFold Kinome 3D 인산화 분석 (`analyze_alphafold_kinome.py`) + 구조 도출 키나아제 억제제 폐루프 검증 (`run_kinome_closed_loop.py`, 18회)
-  4. **SCIE 보강 검증 (`run_scie_validation.py` + `run_gse197268_replicates.py`, 111회)**: 5개 순차 요법 + `Idel + Ent`의 `n = 5` 반복 완성(44회) + 외부 코호트 `GSE197268` 전체 30명 및 제품별 교차 검증(43회) + 외부 Axi-cel/Tisa-cel `n = 5` 반복 확정(24회)
+  4. **다중 반복·외부 코호트 검증 (`run_scie_validation.py` + `run_gse197268_replicates.py`, 111회)**: 5개 순차 요법 + `Idel + Ent`의 `n = 5` 반복 완성(44회) + 외부 코호트 `GSE197268` 전체 30명 및 제품별 교차 검증(43회) + 외부 Axi-cel/Tisa-cel `n = 5` 반복 확정(24회)
   5. **정량 소거 벤치마크 (`run_scie_benchmark.py`)**: 비누출 AUROC/AUPRC + 10,000회 유전자 라벨 순열 및 Tahoe 평균 이동 차감 잔차 검증
 
 ---
@@ -187,8 +186,6 @@ flowchart LR
 ## 저장소 구조
 
 ```text
-├── manuscript/
-│   └── build_manuscripts.py         # 로컬 Preprint PDF 생성 스크립트 (심사 중 PDF 비공개)
 ├── src/
 │   ├── cellgemma_drug_engine.py     # RDKit SMILES + MLX Stage 1 + Tahoe ExpressionDecoder 엔진
 │   ├── prepare_gse197268.py         # 외부 임상 코호트 GSE197268 (30명, 99,130세포) 다운로드·전처리
@@ -210,6 +207,7 @@ flowchart LR
 ├── data/
 │   ├── gse151511_processed.npz      # 탐색 코호트 GSE151511 (8명, 32,460세포)
 │   └── gse197268_processed.npz      # 외부 코호트 GSE197268 (30명, 99,130세포; CD28z + 4-1BBz)
+├── LICENSE                          # MIT License
 ├── pyproject.toml
 ├── uv.lock
 └── README.md
@@ -233,19 +231,18 @@ uv run python src/run_biorxiv_validation.py
 uv run python src/analyze_alphafold_kinome.py
 uv run python src/run_kinome_closed_loop.py
 
-# 2) 독립 외부 코호트 GSE197268 전처리 + SCIE 검증 (n=5 BH-FDR & 외부 교차 검증 111회) + 소거 벤치마크
+# 2) 독립 외부 코호트 GSE197268 전처리 + 다중 반복 BH-FDR 및 외부 교차 검증 (111회) + 소거 벤치마크
 uv run python src/prepare_gse197268.py
 uv run python src/run_scie_validation.py
 uv run python src/run_gse197268_replicates.py
 uv run python src/run_scie_benchmark.py
 
-# 3) 전체 Figure 1–8 (300 DPI PNG + 벡터 SVG) 및 로컬 Preprint PDF 재생성
+# 3) 전체 Figure 1–8 (300 DPI PNG + 벡터 SVG) 재생성
 uv run python src/generate_figures.py
 uv run python src/generate_fig5.py
 uv run python src/generate_fig6.py
 uv run python src/generate_fig7.py
 uv run python src/generate_fig8.py
-uv run python manuscript/build_manuscripts.py
 ```
 
 ---

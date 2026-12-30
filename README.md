@@ -6,7 +6,6 @@
 
 **[English](README.md) · [한국어 (Korean)](README_KR.md)**
 
-![Status](https://img.shields.io/badge/Preprint-Under_Review-8C1D18?style=flat-square)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--7651--2539-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0003-7651-2539)
 [![Model](https://img.shields.io/badge/CellGemma-E4B_(MLX)_×_211_Runs-0F766E?style=flat-square)](https://huggingface.co/google/cellgemma-e4b)
 [![Kinome](https://img.shields.io/badge/AlphaFold_Kinome-214_Phosphosites-1D4ED8?style=flat-square)](https://alphafold.ebi.ac.uk/)
@@ -155,8 +154,6 @@ flowchart LR
 ## Repository Structure
 
 ```text
-├── manuscript/
-│   └── build_manuscripts.py           # Local Preprint PDF builder (PDF omitted during peer review)
 ├── src/
 │   ├── cellgemma_drug_engine.py       # RDKit SMILES + MLX Stage 1 + Tahoe ExpressionDecoder engine
 │   ├── prepare_gse197268.py           # External cohort GSE197268 (30 pts, 99,130 QC cells) preprocessing
@@ -174,6 +171,7 @@ flowchart LR
 ├── data/
 │   ├── gse151511_processed.npz        # Discovery cohort (8 pts, 32,460 cells, 18,238 genes)
 │   └── gse197268_processed.npz        # External cohort (30 pts, 99,130 QC cells, 18,238 genes)
+├── LICENSE                            # MIT License
 ├── README.md                          # English documentation (this file)
 └── README_KR.md                       # Korean documentation (한국어 설명서)
 ```
@@ -202,13 +200,12 @@ uv run python src/run_scie_validation.py
 uv run python src/run_gse197268_replicates.py
 uv run python src/run_scie_benchmark.py
 
-# 3) Regenerate all vector figures (Fig. 1–8) and Preprint PDF
+# 3) Regenerate all vector figures (Fig. 1–8)
 uv run python src/generate_figures.py
 uv run python src/generate_fig5.py
 uv run python src/generate_fig6.py
 uv run python src/generate_fig7.py
 uv run python src/generate_fig8.py
-uv run python manuscript/build_manuscripts.py
 ```
 
 ---

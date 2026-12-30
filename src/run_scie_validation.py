@@ -1,4 +1,4 @@
-"""SCIE Peer-Review Hardening Validation Suite (Parts A & B).
+"""Cross-Cohort Statistical and External Clinical Validation Suite (Parts A & B).
 
 Part A (Statistical Rigor for Sequential & Lead Regimens on GSE151511):
   Completes n = 5 independent stochastic replicates (temperature = 0.7) for all five

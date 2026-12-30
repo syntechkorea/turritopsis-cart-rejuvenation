@@ -14,7 +14,6 @@ data/gse197268/
 .DS_Store
 .env
 
-# Manuscript intermediates, local PDFs & journal submission package
-manuscript/*.html
-manuscript/*.pdf
+# Local manuscript drafts & journal submission package
+manuscript/
 submission_elsevier/

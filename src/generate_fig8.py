@@ -1,4 +1,4 @@
-"""Generate Fig 8: SCIE Cross-Cohort (GSE197268), n=5 Sequential Statistical, and Ablation ROC Validation.
+"""Generate Fig 8: Multi-Replicate BH-FDR, External GSE197268 Validation, and Ablation ROC.
 
   Panel a: n = 5 stochastic replicate clinical reversal cosine across key sequential, co-prompt,
            reverse-order, and single-agent regimens vs the 20-drug FDA negative-control null

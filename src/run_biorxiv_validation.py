@@ -1,6 +1,6 @@
-"""BioRxiv-grade Dry-Lab Validation Suite for Turritopsis-CAR-T Functional Reprogramming.
+"""Empirical Null, Inter-Patient LOPO, and Sequential Two-Step Validation Suite.
 
-Directly addresses four key computational peer-review requirements:
+Evaluates four core computational validation modules:
   Module A (Null Distribution): 20 clinically approved, non-reprogramming negative-control
       small molecules (1.0 uM) to establish an empirical null distribution and statistical
       significance (Mann-Whitney U & permutation tests) for the Turritopsis candidate panel.

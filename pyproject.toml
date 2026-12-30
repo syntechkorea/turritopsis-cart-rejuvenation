@@ -1,9 +1,9 @@
 [project]
 name = "turritopsis-cart-rejuvenation"
 version = "0.1.0"
-description = "Add your description here"
+description = "Multi-scale in silico discovery of pharmacological partial-reprogramming regimens for exhausted human CAR-T cells (AlphaFold Kinome x CellGemma)"
 authors = [
-    { name = "taewoo", email = "coldwood33@gmail.com" }
+    { name = "Taewoo Koo", email = "synearthk@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
