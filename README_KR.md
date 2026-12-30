@@ -6,14 +6,14 @@
 
 **홍해파리(*Turritopsis dohrnii*, *Cell* 2026)의 역발달 기전을 바탕으로, AlphaFold Kinome(3D 인산화 신호) × CellGemma(단일세포 전사체, 총 211회 추론) 폐루프 파이프라인으로 탈진 인간 CAR-T의 약물 기반 부분 재프로그래밍 전략을 탐색·검증**
 
-[![Preprint PDF (EN)](https://img.shields.io/badge/Preprint_PDF_(EN)-Nature_Style_(10p)-8C1D18?style=flat-square)](manuscript/Turritopsis_CART_Rejuvenation_Nature_EN.pdf)
+![Status](https://img.shields.io/badge/Preprint-Under_Review-8C1D18?style=flat-square)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--7651--2539-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0003-7651-2539)
 [![Model](https://img.shields.io/badge/CellGemma-E4B_(MLX)_×_211_Runs-0F766E?style=flat-square)](https://huggingface.co/google/cellgemma-e4b)
 [![Kinome](https://img.shields.io/badge/AlphaFold_Kinome-214_Phosphosites-1D4ED8?style=flat-square)](https://alphafold.ebi.ac.uk/)
 [![Cohort 1](https://img.shields.io/badge/Discovery-GSE151511_(8_pts)-4F46E5?style=flat-square)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151511)
 [![Cohort 2](https://img.shields.io/badge/External-GSE197268_(30_pts,_CD28z+4--1BBz)-D97706?style=flat-square)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE197268)
 
-[Preprint PDF](manuscript/Turritopsis_CART_Rejuvenation_Nature_EN.pdf) · [연구 배경](#연구-배경-홍해파리-역발달에서-car-t-재프로그래밍으로) · [핵심 결과](#핵심-결과-요약) · [파이프라인](#파이프라인-개요-multi-scale-closed-loop-총-211회-추론) · [초기 스크린](#농도-반응-및-trade-off-분석) · [귀무분포·LOPO](#통계적-귀무분포-개별-환자-일반화-및-순차-투여-검증) · [AlphaFold Kinome](#alphafold-kinome-3d-인산화-지도-및-폐루프-검증) · [외부 코호트·FDR·AUROC](#n5-fdr-검정-외부-코호트-gse197268-교차-검증-및-소거-벤치마크) · [실행 방법](#환경-설정-및-재현)
+[연구 배경](#연구-배경-홍해파리-역발달에서-car-t-재프로그래밍으로) · [핵심 결과](#핵심-결과-요약) · [파이프라인](#파이프라인-개요-multi-scale-closed-loop-총-211회-추론) · [초기 스크린](#농도-반응-및-trade-off-분석) · [귀무분포·LOPO](#통계적-귀무분포-개별-환자-일반화-및-순차-투여-검증) · [AlphaFold Kinome](#alphafold-kinome-3d-인산화-지도-및-폐루프-검증) · [외부 코호트·FDR·AUROC](#n5-fdr-검정-외부-코호트-gse197268-교차-검증-및-소거-벤치마크) · [실행 방법](#환경-설정-및-재현)
 
 </div>
 
@@ -68,7 +68,7 @@ flowchart LR
     B --> E["SCIE 통계·외부 검증 (111회)<br/>11개 처방 n=5 BH-FDR<br/>10,000회 잔차 순열 · AUROC"]
     D --> E
     F["외부 코호트 GSE197268<br/>(30명 · 99,130 cells<br/>Axi-cel CD28z + Tisa-cel 4-1BBz)"] --> E
-    E --> G["Nature 스타일 벡터 PDF (10p)<br/>전 층위 1위: Idel → CHIR-99021"]
+    E --> G["최우선 교차 코호트 후보<br/>Seq: Idelalisib → CHIR-99021<br/>+ Phase 2 Wet-Lab 프로토콜"]
 ```
 
 - **탐색 코호트 (`GSE151511`, Deng et al. *Nat. Med.* 2020)**: 3개월 PET/CT 기준 완전관해(CR 4명) vs 질병진행(PD 4명, 32,460세포)을 18,238개 단백질 코딩 유전자에 정렬.
@@ -188,8 +188,7 @@ flowchart LR
 
 ```text
 ├── manuscript/
-│   ├── Turritopsis_CART_Rejuvenation_Nature_EN.pdf  # 영문 Nature 스타일 Preprint PDF (10쪽, 벡터 Figure)
-│   └── build_manuscripts.py                         # 재현 가능한 PDF 조판 스크립트
+│   └── build_manuscripts.py         # 로컬 Preprint PDF 생성 스크립트 (심사 중 PDF 비공개)
 ├── src/
 │   ├── cellgemma_drug_engine.py     # RDKit SMILES + MLX Stage 1 + Tahoe ExpressionDecoder 엔진
 │   ├── prepare_gse197268.py         # 외부 임상 코호트 GSE197268 (30명, 99,130세포) 다운로드·전처리
@@ -240,7 +239,7 @@ uv run python src/run_scie_validation.py
 uv run python src/run_gse197268_replicates.py
 uv run python src/run_scie_benchmark.py
 
-# 3) 전체 Figure 1–8 (300 DPI PNG + 벡터 SVG) 및 영문 Nature 스타일 PDF 재생성
+# 3) 전체 Figure 1–8 (300 DPI PNG + 벡터 SVG) 및 로컬 Preprint PDF 재생성
 uv run python src/generate_figures.py
 uv run python src/generate_fig5.py
 uv run python src/generate_fig6.py

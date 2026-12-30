@@ -1,6 +1,6 @@
-"""Build authentic Nature-style English and Korean PDF manuscripts.
+"""Build reproducible two-column English and Korean Preprint PDF manuscripts.
 
-Design principles modeled directly after published Nature / Nature Medicine articles
+Clean editorial two-column typography with embedded crisp SVG vector figures.
 and formal Korean biomedical academic journals:
   - Pure white paper aesthetic: NO grey boxes, NO colored callout bars, NO figure borders,
     NO pastel table row shading, NO inline grey markdown code pills.
@@ -1117,13 +1117,13 @@ def main() -> None:
         "fig8": inline_svg("figures/fig8_scie_cross_cohort_and_benchmark.svg", "f8"),
     }
 
-    en_html = OUT_DIR / "Turritopsis_CART_Rejuvenation_Nature_EN.html"
-    en_pdf = OUT_DIR / "Turritopsis_CART_Rejuvenation_Nature_EN.pdf"
+    en_html = OUT_DIR / "Turritopsis_CART_Rejuvenation_Preprint_EN.html"
+    en_pdf = OUT_DIR / "Turritopsis_CART_Rejuvenation_Preprint_EN.pdf"
     en_html.write_text(build_english_html(imgs), encoding="utf-8")
     render_pdf(en_html, en_pdf)
 
-    kr_html = OUT_DIR / "Turritopsis_CART_Rejuvenation_Nature_KR.html"
-    kr_pdf = OUT_DIR / "Turritopsis_CART_Rejuvenation_Nature_KR.pdf"
+    kr_html = OUT_DIR / "Turritopsis_CART_Rejuvenation_Preprint_KR.html"
+    kr_pdf = OUT_DIR / "Turritopsis_CART_Rejuvenation_Preprint_KR.pdf"
     kr_html.write_text(build_korean_html(imgs), encoding="utf-8")
     render_pdf(kr_html, kr_pdf)
 

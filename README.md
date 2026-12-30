@@ -6,14 +6,14 @@
 
 **[English](README.md) · [한국어 (Korean)](README_KR.md)**
 
-[![Preprint PDF (EN)](https://img.shields.io/badge/Preprint_PDF_(EN)-Nature_Style_(10p)-8C1D18?style=flat-square)](manuscript/Turritopsis_CART_Rejuvenation_Nature_EN.pdf)
+![Status](https://img.shields.io/badge/Preprint-Under_Review-8C1D18?style=flat-square)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--7651--2539-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0003-7651-2539)
 [![Model](https://img.shields.io/badge/CellGemma-E4B_(MLX)_×_211_Runs-0F766E?style=flat-square)](https://huggingface.co/google/cellgemma-e4b)
 [![Kinome](https://img.shields.io/badge/AlphaFold_Kinome-214_Phosphosites-1D4ED8?style=flat-square)](https://alphafold.ebi.ac.uk/)
 [![Discovery](https://img.shields.io/badge/Discovery-GSE151511_(8_pts)-4F46E5?style=flat-square)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151511)
 [![External](https://img.shields.io/badge/External-GSE197268_(30_pts,_CD28z+4--1BBz)-D97706?style=flat-square)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE197268)
 
-[Preprint PDF](manuscript/Turritopsis_CART_Rejuvenation_Nature_EN.pdf) · [Key Findings](#key-findings-summary) · [Pipeline](#multi-scale-closed-loop-pipeline-211-runs) · [Dose & Trade-Off](#dose-response-and-trade-off-analysis) · [Null & LOPO](#empirical-null-calibration-and-inter-patient-generalizability) · [AlphaFold Kinome](#alphafold-kinome-3d-signaling-and-closed-loop-validation) · [External GSE197268 & Benchmarks](#n5-bh-fdr-external-gse197268-validation-and-ablation-benchmarks) · [Reproducibility](#installation-and-reproducibility)
+[Key Findings](#key-findings-summary) · [Pipeline](#multi-scale-closed-loop-pipeline-211-runs) · [Dose & Trade-Off](#dose-response-and-trade-off-analysis) · [Null & LOPO](#empirical-null-calibration-and-inter-patient-generalizability) · [AlphaFold Kinome](#alphafold-kinome-3d-signaling-and-closed-loop-validation) · [External GSE197268 & Benchmarks](#n5-bh-fdr-external-gse197268-validation-and-ablation-benchmarks) · [Reproducibility](#installation-and-reproducibility)
 
 </div>
 
@@ -156,8 +156,7 @@ flowchart LR
 
 ```text
 ├── manuscript/
-│   ├── Turritopsis_CART_Rejuvenation_Nature_EN.pdf  # Nature-style Preprint PDF (10p, vector SVGs)
-│   └── build_manuscripts.py                         # Reproducible HTML/SVG -> PDF builder
+│   └── build_manuscripts.py           # Local Preprint PDF builder (PDF omitted during peer review)
 ├── src/
 │   ├── cellgemma_drug_engine.py       # RDKit SMILES + MLX Stage 1 + Tahoe ExpressionDecoder engine
 │   ├── prepare_gse197268.py           # External cohort GSE197268 (30 pts, 99,130 QC cells) preprocessing

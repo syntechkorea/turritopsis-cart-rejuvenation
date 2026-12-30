@@ -14,7 +14,7 @@ data/gse197268/
 .DS_Store
 .env
 
-# Manuscript intermediates, local Korean PDF & journal submission package
+# Manuscript intermediates, local PDFs & journal submission package
 manuscript/*.html
-manuscript/*_KR.pdf
+manuscript/*.pdf
 submission_elsevier/
