@@ -8,6 +8,7 @@ __pycache__/
 # Raw data
 data/*.tar.gz
 data/*.h5ad
+data/gse197268/
 
 # OS & Secrets
 .DS_Store

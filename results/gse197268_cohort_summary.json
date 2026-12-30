@@ -1,0 +1,528 @@
+{
+  "dataset": "GSE197268 (Haradhvala et al., Nature Medicine 2022, DOI: 10.1038/s41591-022-01959-0)",
+  "n_patients_total": 30,
+  "n_axicel": {
+    "R": 11,
+    "NR": 6
+  },
+  "n_tisacel": {
+    "R": 5,
+    "NR": 8
+  },
+  "n_cells_raw_total": 173011,
+  "n_cells_qc_total": 99130,
+  "n_genes": 18238,
+  "cohort_signatures": {
+    "all_R": {
+      "Memory_FOXO1": 0.5033,
+      "Exhaustion": 0.3971,
+      "Cytotoxicity": 1.4936,
+      "TRM": 0.4554
+    },
+    "all_NR": {
+      "Memory_FOXO1": 0.5509,
+      "Exhaustion": 0.4499,
+      "Cytotoxicity": 1.3748,
+      "TRM": 0.4411
+    },
+    "axicel_R": {
+      "Memory_FOXO1": 0.4778,
+      "Exhaustion": 0.3692,
+      "Cytotoxicity": 1.5839,
+      "TRM": 0.4563
+    },
+    "axicel_NR": {
+      "Memory_FOXO1": 0.6075,
+      "Exhaustion": 0.3737,
+      "Cytotoxicity": 1.2542,
+      "TRM": 0.4926
+    },
+    "tisacel_R": {
+      "Memory_FOXO1": 0.5596,
+      "Exhaustion": 0.4586,
+      "Cytotoxicity": 1.2951,
+      "TRM": 0.4536
+    },
+    "tisacel_NR": {
+      "Memory_FOXO1": 0.5084,
+      "Exhaustion": 0.507,
+      "Cytotoxicity": 1.4652,
+      "TRM": 0.4024
+    }
+  },
+  "cross_cohort_correlation_vs_gse151511": {
+    "all_30": {
+      "pearson_all_genes": 0.2811,
+      "pearson_all_p": 0.0,
+      "pearson_top500_gse151511": 0.3944,
+      "pearson_top500_p": 4.724e-20,
+      "spearman_top500_gse151511": 0.4106
+    },
+    "axicel_17": {
+      "pearson_all_genes": 0.2998,
+      "pearson_all_p": 0.0,
+      "pearson_top500_gse151511": 0.3744,
+      "pearson_top500_p": 4.43e-18,
+      "spearman_top500_gse151511": 0.4346
+    },
+    "tisacel_13": {
+      "pearson_all_genes": 0.1049,
+      "pearson_all_p": 0.0,
+      "pearson_top500_gse151511": 0.1647,
+      "pearson_top500_p": 0.0002159,
+      "spearman_top500_gse151511": 0.1996
+    }
+  },
+  "patients": [
+    {
+      "id": "Axi-R-01",
+      "geo_name": "Patient1-Infusion",
+      "gsm": "GSM5911983",
+      "product": "Axi-cel",
+      "response": "R",
+      "n_cells_raw": 14938,
+      "n_cells_qc": 10563,
+      "signatures": {
+        "Memory_FOXO1": 0.4039,
+        "Exhaustion": 0.2998,
+        "Cytotoxicity": 1.4534,
+        "TRM": 0.3974
+      }
+    },
+    {
+      "id": "Axi-R-02",
+      "geo_name": "Patient2-Infusion",
+      "gsm": "GSM5911985",
+      "product": "Axi-cel",
+      "response": "R",
+      "n_cells_raw": 4324,
+      "n_cells_qc": 2104,
+      "signatures": {
+        "Memory_FOXO1": 0.7304,
+        "Exhaustion": 0.3837,
+        "Cytotoxicity": 1.1359,
+        "TRM": 0.4377
+      }
+    },
+    {
+      "id": "Axi-R-03",
+      "geo_name": "Patient3-Infusion",
+      "gsm": "GSM5911986",
+      "product": "Axi-cel",
+      "response": "R",
+      "n_cells_raw": 11085,
+      "n_cells_qc": 7649,
+      "signatures": {
+        "Memory_FOXO1": 0.6583,
+        "Exhaustion": 0.292,
+        "Cytotoxicity": 1.3766,
+        "TRM": 0.4377
+      }
+    },
+    {
+      "id": "Axi-R-04",
+      "geo_name": "Patient4-Infusion",
+      "gsm": "GSM5911987",
+      "product": "Axi-cel",
+      "response": "R",
+      "n_cells_raw": 1666,
+      "n_cells_qc": 720,
+      "signatures": {
+        "Memory_FOXO1": 0.2337,
+        "Exhaustion": 0.5618,
+        "Cytotoxicity": 2.8279,
+        "TRM": 0.6259
+      }
+    },
+    {
+      "id": "Axi-N-07",
+      "geo_name": "Patient7-Infusion",
+      "gsm": "GSM5911995",
+      "product": "Axi-cel",
+      "response": "NR",
+      "n_cells_raw": 1369,
+      "n_cells_qc": 763,
+      "signatures": {
+        "Memory_FOXO1": 0.8064,
+        "Exhaustion": 0.3173,
+        "Cytotoxicity": 1.2194,
+        "TRM": 0.5327
+      }
+    },
+    {
+      "id": "Axi-R-08",
+      "geo_name": "Patient8-Infusion",
+      "gsm": "GSM5911998",
+      "product": "Axi-cel",
+      "response": "R",
+      "n_cells_raw": 2775,
+      "n_cells_qc": 1234,
+      "signatures": {
+        "Memory_FOXO1": 0.666,
+        "Exhaustion": 0.2937,
+        "Cytotoxicity": 1.1827,
+        "TRM": 0.4042
+      }
+    },
+    {
+      "id": "Axi-N-09",
+      "geo_name": "Patient9-Infusion",
+      "gsm": "GSM5912002",
+      "product": "Axi-cel",
+      "response": "NR",
+      "n_cells_raw": 7427,
+      "n_cells_qc": 4337,
+      "signatures": {
+        "Memory_FOXO1": 0.855,
+        "Exhaustion": 0.3154,
+        "Cytotoxicity": 0.9966,
+        "TRM": 0.4523
+      }
+    },
+    {
+      "id": "Axi-N-10",
+      "geo_name": "Patient10-Infusion",
+      "gsm": "GSM5912005",
+      "product": "Axi-cel",
+      "response": "NR",
+      "n_cells_raw": 1925,
+      "n_cells_qc": 1453,
+      "signatures": {
+        "Memory_FOXO1": 0.605,
+        "Exhaustion": 0.4022,
+        "Cytotoxicity": 1.4322,
+        "TRM": 0.5663
+      }
+    },
+    {
+      "id": "Axi-R-11",
+      "geo_name": "Patient11-Infusion",
+      "gsm": "GSM5912011",
+      "product": "Axi-cel",
+      "response": "R",
+      "n_cells_raw": 150,
+      "n_cells_qc": 67,
+      "signatures": {
+        "Memory_FOXO1": 0.5259,
+        "Exhaustion": 0.3535,
+        "Cytotoxicity": 1.6725,
+        "TRM": 0.366
+      }
+    },
+    {
+      "id": "Axi-R-12",
+      "geo_name": "Patient12-Infusion",
+      "gsm": "GSM5912014",
+      "product": "Axi-cel",
+      "response": "R",
+      "n_cells_raw": 1267,
+      "n_cells_qc": 577,
+      "signatures": {
+        "Memory_FOXO1": 0.4694,
+        "Exhaustion": 0.3578,
+        "Cytotoxicity": 0.9381,
+        "TRM": 0.5042
+      }
+    },
+    {
+      "id": "Axi-R-13",
+      "geo_name": "Patient13-Infusion",
+      "gsm": "GSM5912017",
+      "product": "Axi-cel",
+      "response": "R",
+      "n_cells_raw": 278,
+      "n_cells_qc": 150,
+      "signatures": {
+        "Memory_FOXO1": 0.375,
+        "Exhaustion": 0.4333,
+        "Cytotoxicity": 1.8351,
+        "TRM": 0.5037
+      }
+    },
+    {
+      "id": "Axi-N-14",
+      "geo_name": "Patient14-Infusion",
+      "gsm": "GSM5912021",
+      "product": "Axi-cel",
+      "response": "NR",
+      "n_cells_raw": 9389,
+      "n_cells_qc": 5598,
+      "signatures": {
+        "Memory_FOXO1": 0.4128,
+        "Exhaustion": 0.4173,
+        "Cytotoxicity": 1.6926,
+        "TRM": 0.5271
+      }
+    },
+    {
+      "id": "Axi-R-15",
+      "geo_name": "Patient15-Infusion",
+      "gsm": "GSM5912026",
+      "product": "Axi-cel",
+      "response": "R",
+      "n_cells_raw": 1291,
+      "n_cells_qc": 1068,
+      "signatures": {
+        "Memory_FOXO1": 0.388,
+        "Exhaustion": 0.3978,
+        "Cytotoxicity": 1.763,
+        "TRM": 0.3739
+      }
+    },
+    {
+      "id": "Axi-N-16",
+      "geo_name": "Patient16-Infusion",
+      "gsm": "GSM5912028",
+      "product": "Axi-cel",
+      "response": "NR",
+      "n_cells_raw": 1287,
+      "n_cells_qc": 1119,
+      "signatures": {
+        "Memory_FOXO1": 0.4662,
+        "Exhaustion": 0.3744,
+        "Cytotoxicity": 1.1122,
+        "TRM": 0.4403
+      }
+    },
+    {
+      "id": "Axi-R-17",
+      "geo_name": "Patient17-Infusion",
+      "gsm": "GSM5912031",
+      "product": "Axi-cel",
+      "response": "R",
+      "n_cells_raw": 205,
+      "n_cells_qc": 177,
+      "signatures": {
+        "Memory_FOXO1": 0.3887,
+        "Exhaustion": 0.339,
+        "Cytotoxicity": 2.1792,
+        "TRM": 0.5324
+      }
+    },
+    {
+      "id": "Axi-N-18",
+      "geo_name": "Patient18-Infusion",
+      "gsm": "GSM5912037",
+      "product": "Axi-cel",
+      "response": "NR",
+      "n_cells_raw": 308,
+      "n_cells_qc": 217,
+      "signatures": {
+        "Memory_FOXO1": 0.4995,
+        "Exhaustion": 0.4155,
+        "Cytotoxicity": 1.0724,
+        "TRM": 0.4371
+      }
+    },
+    {
+      "id": "Axi-R-19",
+      "geo_name": "Patient19-Infusion",
+      "gsm": "GSM5912041",
+      "product": "Axi-cel",
+      "response": "R",
+      "n_cells_raw": 779,
+      "n_cells_qc": 311,
+      "signatures": {
+        "Memory_FOXO1": 0.4159,
+        "Exhaustion": 0.3487,
+        "Cytotoxicity": 1.0582,
+        "TRM": 0.4357
+      }
+    },
+    {
+      "id": "Tisa-N-20",
+      "geo_name": "Patient20-Infusion",
+      "gsm": "GSM5912043",
+      "product": "Tisa-cel",
+      "response": "NR",
+      "n_cells_raw": 10831,
+      "n_cells_qc": 2261,
+      "signatures": {
+        "Memory_FOXO1": 0.4262,
+        "Exhaustion": 0.4433,
+        "Cytotoxicity": 1.3464,
+        "TRM": 0.4046
+      }
+    },
+    {
+      "id": "Tisa-R-21",
+      "geo_name": "Patient21-Infusion",
+      "gsm": "GSM5912048",
+      "product": "Tisa-cel",
+      "response": "R",
+      "n_cells_raw": 11785,
+      "n_cells_qc": 9456,
+      "signatures": {
+        "Memory_FOXO1": 0.4399,
+        "Exhaustion": 0.4095,
+        "Cytotoxicity": 1.1012,
+        "TRM": 0.4185
+      }
+    },
+    {
+      "id": "Tisa-R-22",
+      "geo_name": "Patient22-Infusion",
+      "gsm": "GSM5912053",
+      "product": "Tisa-cel",
+      "response": "R",
+      "n_cells_raw": 4850,
+      "n_cells_qc": 3899,
+      "signatures": {
+        "Memory_FOXO1": 0.5195,
+        "Exhaustion": 0.4095,
+        "Cytotoxicity": 1.2888,
+        "TRM": 0.3512
+      }
+    },
+    {
+      "id": "Tisa-N-23",
+      "geo_name": "Patient23-Infusion",
+      "gsm": "GSM5912056",
+      "product": "Tisa-cel",
+      "response": "NR",
+      "n_cells_raw": 5819,
+      "n_cells_qc": 3753,
+      "signatures": {
+        "Memory_FOXO1": 0.5685,
+        "Exhaustion": 0.5204,
+        "Cytotoxicity": 1.2505,
+        "TRM": 0.3838
+      }
+    },
+    {
+      "id": "Tisa-N-24",
+      "geo_name": "Patient24-Infusion",
+      "gsm": "GSM5912060",
+      "product": "Tisa-cel",
+      "response": "NR",
+      "n_cells_raw": 6491,
+      "n_cells_qc": 3835,
+      "signatures": {
+        "Memory_FOXO1": 0.4789,
+        "Exhaustion": 0.4805,
+        "Cytotoxicity": 1.173,
+        "TRM": 0.3587
+      }
+    },
+    {
+      "id": "Tisa-N-25",
+      "geo_name": "Patient25-Infusion",
+      "gsm": "GSM5912062",
+      "product": "Tisa-cel",
+      "response": "NR",
+      "n_cells_raw": 8773,
+      "n_cells_qc": 4727,
+      "signatures": {
+        "Memory_FOXO1": 0.5782,
+        "Exhaustion": 0.4636,
+        "Cytotoxicity": 1.5371,
+        "TRM": 0.4306
+      }
+    },
+    {
+      "id": "Tisa-R-26",
+      "geo_name": "Patient26-Infusion",
+      "gsm": "GSM5912067",
+      "product": "Tisa-cel",
+      "response": "R",
+      "n_cells_raw": 10057,
+      "n_cells_qc": 6672,
+      "signatures": {
+        "Memory_FOXO1": 0.6196,
+        "Exhaustion": 0.6427,
+        "Cytotoxicity": 1.4428,
+        "TRM": 0.5721
+      }
+    },
+    {
+      "id": "Tisa-N-27",
+      "geo_name": "Patient27-Infusion",
+      "gsm": "GSM5912071",
+      "product": "Tisa-cel",
+      "response": "NR",
+      "n_cells_raw": 16186,
+      "n_cells_qc": 9204,
+      "signatures": {
+        "Memory_FOXO1": 0.5781,
+        "Exhaustion": 0.5132,
+        "Cytotoxicity": 1.4961,
+        "TRM": 0.4156
+      }
+    },
+    {
+      "id": "Tisa-N-28",
+      "geo_name": "Patient28-Infusion",
+      "gsm": "GSM5912072",
+      "product": "Tisa-cel",
+      "response": "NR",
+      "n_cells_raw": 5457,
+      "n_cells_qc": 1885,
+      "signatures": {
+        "Memory_FOXO1": 0.5348,
+        "Exhaustion": 0.6831,
+        "Cytotoxicity": 1.4757,
+        "TRM": 0.4417
+      }
+    },
+    {
+      "id": "Tisa-N-29",
+      "geo_name": "Patient29-Infusion",
+      "gsm": "GSM5912076",
+      "product": "Tisa-cel",
+      "response": "NR",
+      "n_cells_raw": 7800,
+      "n_cells_qc": 3236,
+      "signatures": {
+        "Memory_FOXO1": 0.4214,
+        "Exhaustion": 0.3933,
+        "Cytotoxicity": 1.3655,
+        "TRM": 0.3574
+      }
+    },
+    {
+      "id": "Tisa-R-30",
+      "geo_name": "Patient30-Infusion",
+      "gsm": "GSM5912083",
+      "product": "Tisa-cel",
+      "response": "R",
+      "n_cells_raw": 5080,
+      "n_cells_qc": 1528,
+      "signatures": {
+        "Memory_FOXO1": 0.7312,
+        "Exhaustion": 0.3886,
+        "Cytotoxicity": 1.4845,
+        "TRM": 0.5619
+      }
+    },
+    {
+      "id": "Tisa-N-31",
+      "geo_name": "Patient31-Infusion",
+      "gsm": "GSM5912088",
+      "product": "Tisa-cel",
+      "response": "NR",
+      "n_cells_raw": 4974,
+      "n_cells_qc": 2264,
+      "signatures": {
+        "Memory_FOXO1": 0.481,
+        "Exhaustion": 0.5584,
+        "Cytotoxicity": 2.0775,
+        "TRM": 0.4268
+      }
+    },
+    {
+      "id": "Tisa-R-32",
+      "geo_name": "Patient32-Infusion",
+      "gsm": "GSM5912089",
+      "product": "Tisa-cel",
+      "response": "R",
+      "n_cells_raw": 14445,
+      "n_cells_qc": 8303,
+      "signatures": {
+        "Memory_FOXO1": 0.4878,
+        "Exhaustion": 0.4428,
+        "Cytotoxicity": 1.1584,
+        "TRM": 0.3644
+      }
+    }
+  ]
+}
