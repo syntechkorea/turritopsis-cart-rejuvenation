@@ -5,6 +5,7 @@
 **홍해파리(*Turritopsis dohrnii*, *Cell* 2026)의 역발달 기전을 바탕으로, AlphaFold Kinome(3D 인산화 신호) × CellGemma(단일세포 전사체, 총 187회 추론) 폐루프 파이프라인으로 탈진 인간 CAR-T의 약물 기반 부분 재프로그래밍 전략을 탐색·검증**
 
 [![Preprint PDF (EN)](https://img.shields.io/badge/Preprint_PDF_(EN)-Nature_Style_(10p)-8C1D18?style=flat-square)](manuscript/Turritopsis_CART_Rejuvenation_Nature_EN.pdf)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0003--7651--2539-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0003-7651-2539)
 [![Model](https://img.shields.io/badge/CellGemma-E4B_(MLX)_×_187_Runs-0F766E?style=flat-square)](https://huggingface.co/google/cellgemma-e4b)
 [![Kinome](https://img.shields.io/badge/AlphaFold_Kinome-214_Phosphosites-1D4ED8?style=flat-square)](https://alphafold.ebi.ac.uk/)
 [![Cohort 1](https://img.shields.io/badge/Discovery-GSE151511_(8_pts)-4F46E5?style=flat-square)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151511)
@@ -255,4 +256,4 @@ uv run python manuscript/build_manuscripts.py
 - **Discovery Cohort**: Deng, Q. et al. (2020). **Nature Medicine**, 26, 1878–1887 (`GSE151511`). doi:`10.1038/s41591-020-1061-7`
 - **External Validation Cohort**: Haradhvala, N. J. et al. (2022). *Distinct cellular dynamics associated with response to CAR-T therapy for refractory B cell lymphoma.* **Nature Medicine**, 28, 1848–1859 (`GSE197268`). doi:`10.1038/s41591-022-01959-0`
 - **Related Repo**: [`syntechkorea/cart-vs-cellgemma`](https://github.com/syntechkorea/cart-vs-cellgemma) (CRISPR KO & Cytokine Engineering Virtual Screen).
-- **Author**: **구태우** ([@syntechkorea](https://github.com/syntechkorea)) — 가설 설계, AlphaFold Kinome 3D 인산화 분석, 2개 독립 임상 코호트 전처리, RDKit SMILES 기반 로컬 CellGemma 187회 폐루프 파이프라인 및 Nature 스타일 프리프린트 작성
+- **Author**: **구태우** (Taewoo Koo · [@syntechkorea](https://github.com/syntechkorea) · ORCID [`0009-0003-7651-2539`](https://orcid.org/0009-0003-7651-2539)) — Independent Researcher, Busan, Republic of Korea

@@ -69,10 +69,7 @@ SHARED_CSS = """
     color: #555555;
   }
   @bottom-left {
-    content: "github.com/syntechkorea/turritopsis-cart-rejuvenation";
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: 6.6pt;
-    color: #777777;
+    content: none;
   }
   @bottom-right {
     content: counter(page);
@@ -153,14 +150,35 @@ body.kr h1.title {
   font-size: 9.2pt;
   font-weight: 600;
   color: #111111;
-  margin-bottom: 3pt;
+  margin-bottom: 2.5pt;
+}
+.authors .orcid {
+  font-size: 7.2pt;
+  font-weight: 400;
+  color: #444444;
+  margin-left: 6pt;
+  text-decoration: none;
+}
+.authors .orcid-dot {
+  display: inline-block;
+  width: 6.5pt;
+  height: 6.5pt;
+  border-radius: 50%;
+  background: #a6ce39;
+  color: #ffffff;
+  font-size: 4.8pt;
+  font-weight: 700;
+  line-height: 6.5pt;
+  text-align: center;
+  vertical-align: 0.6pt;
+  margin-right: 2.5pt;
 }
 .affiliations {
   font-family: "Helvetica Neue", Arial, "Apple SD Gothic Neo", sans-serif;
-  font-size: 7.2pt;
-  color: #444444;
-  margin-bottom: 10pt;
-  line-height: 1.42;
+  font-size: 7.4pt;
+  color: #333333;
+  margin-bottom: 9pt;
+  line-height: 1.4;
 }
 
 /* Authentic Nature Abstract: bold/medium lead summary separated by thin black rules, NO colored box */
@@ -399,9 +417,9 @@ def build_english_html(imgs: dict[str, str]) -> str:
 
 <h1 class="title">Multi-scale in silico discovery of pharmacological partial-reprogramming regimens for exhausted human CAR-T cells</h1>
 
-<div class="authors">Taewoo Koo<sup>1*</sup></div>
+<div class="authors">Taewoo Koo<sup>1</sup><a class="orcid" href="https://orcid.org/0009-0003-7651-2539"><span class="orcid-dot">iD</span>0009-0003-7651-2539</a></div>
 <div class="affiliations">
-  <sup>1</sup>Independent Computational Immunology Research, Suwon, Republic of Korea. <sup>*</sup>Code and data: github.com/syntechkorea/turritopsis-cart-rejuvenation (companion CRISPR/cytokine benchmark: github.com/syntechkorea/cart-vs-cellgemma).
+  <sup>1</sup>Independent Researcher, Busan, Republic of Korea.
 </div>
 
 <div class="abstract">
@@ -694,7 +712,8 @@ def build_english_html(imgs: dict[str, str]) -> str:
     <p><strong>Clinical datasets and cross-cohort preprocessing.</strong> Discovery cohort GSE151511<sup>1</sup> comprised raw 10x Genomics scRNA-seq matrices for anti-CD19 axi-cel infusion products from four 3-month PET/CT CR patients (ac05, ac08, ac09, ac12) and four PD patients (ac03, ac04, ac11, ac22; 32,460 QC-passed cells). External validation cohort GSE197268<sup>16</sup> comprised all 30 response-evaluable primary infusion products from Haradhvala et al. (Supplementary Table 1; excluding partial responder Axi-P-05, missing infusion Axi-N-06, and retreatment sample Patient29-retreatment): 17 axi-cel CD28z patients (11 R, 6 NR) and 13 tisa-cel 4-1BBz patients (5 R, 8 NR; 99,130 QC-passed / 173,011 raw cells after identical filtering: &ge;200 genes/cell, &lt;15% mitochondrial reads). Per-patient pseudobulks were aligned to the exact 18,238-gene CellGemma vocabulary, library-size normalized (target sum 10<sup>4</sup>), and log1p-transformed.</p>
     <p><strong>CellGemma inference and negative-control panels.</strong> All 187 perturbations were run locally on Apple Silicon (M6, 24&nbsp;GB unified memory) using 8-bit MLX quantization of google/cellgemma-e4b (galinilin/cellgemma-e4b-MLX-8bit via mlx-lm, temperature&nbsp;=&nbsp;0.7, max 1,024 tokens) paired with the official PyTorch 3-layer MLP ExpressionDecoder and mean_delta_global.json from google/cellgemma-e4b/decoders/tahoe/. PubChem-verified structures were normalized to canonical isomeric SMILES with RDKit (add_special_tokens=False). The 20 GSE151511 negative-control drugs (1.0&nbsp;&mu;M) comprised aspirin, acetaminophen, ibuprofen, caffeine, penicillin G, amoxicillin, ciprofloxacin, fluconazole, acyclovir, omeprazole, loratadine, cetirizine, amlodipine, lisinopril, atorvastatin, furosemide, hydrochlorothiazide, diazepam, ondansetron, and saccharin; 10 of these were additionally profiled on GSE197268 all-30 NR alongside product-matched aspirin on axi-cel and tisa-cel.</p>
     <p><strong>AlphaFold Kinome querying.</strong> Precomputed 3D kinase–substrate phosphorylation predictions were retrieved from the EMBL-EBI AlphaFold Database REST API (alphafold.ebi.ac.uk/api/kinase-annotations; CC BY-NC 4.0)<sup>15</sup> for 12 human UniProt accessions: FOXO1 (Q12778), TCF7 (P36402), LEF1 (Q9UJU2), BACH2 (Q9BYV9), HDAC1 (Q13547), HDAC2 (Q92769), HDAC3 (O15379), TET2 (Q6N021), PRDM1 (O75626), NR4A3 (Q92570), EGR2 (P11161; no sites returned), and TOX (O94900). Hub rankings aggregated pairs with score&nbsp;&ge;&nbsp;0.30 and high-confidence hits (&ge;&nbsp;0.50).</p>
-    <p><strong>Metrics, ablation benchmarks, and statistics.</strong> Clinical reversal cosine was computed over the top 500 clinical DEGs; decoder-independent Stage 1 net concordance was defined as (|U<sub>pred</sub>&cap;U<sub>clin</sub>|&nbsp;+&nbsp;|D<sub>pred</sub>&cap;D<sub>clin</sub>|)&nbsp;&minus;&nbsp;(|U<sub>pred</sub>&cap;D<sub>clin</sub>|&nbsp;+&nbsp;|D<sub>pred</sub>&cap;U<sub>clin</sub>|). Significance used one-sided Mann–Whitney U tests with Benjamini–Hochberg FDR adjustment across all 11 <em>n</em>&nbsp;=&nbsp;5 regimens, Welch's <em>t</em>-tests, Cohen's <em>d</em>, one-sided paired <em>t</em>-tests (LOPO), and 10,000-iteration gene-label permutation tests on both full and mean-shift-subtracted residual LFC vectors. Leak-free ROC/AUPRC ablations standardized metrics strictly against the 20-drug negative-control distribution (2,000 stratified bootstrap CIs). All code and outputs are archived at github.com/syntechkorea/turritopsis-cart-rejuvenation.</p>
+    <p><strong>Metrics, ablation benchmarks, and statistics.</strong> Clinical reversal cosine was computed over the top 500 clinical DEGs; decoder-independent Stage 1 net concordance was defined as (|U<sub>pred</sub>&cap;U<sub>clin</sub>|&nbsp;+&nbsp;|D<sub>pred</sub>&cap;D<sub>clin</sub>|)&nbsp;&minus;&nbsp;(|U<sub>pred</sub>&cap;D<sub>clin</sub>|&nbsp;+&nbsp;|D<sub>pred</sub>&cap;U<sub>clin</sub>|). Significance used one-sided Mann–Whitney U tests with Benjamini–Hochberg FDR adjustment across all 11 <em>n</em>&nbsp;=&nbsp;5 regimens, Welch's <em>t</em>-tests, Cohen's <em>d</em>, one-sided paired <em>t</em>-tests (LOPO), and 10,000-iteration gene-label permutation tests on both full and mean-shift-subtracted residual LFC vectors. Leak-free ROC/AUPRC ablations standardized metrics strictly against the 20-drug negative-control distribution (2,000 stratified bootstrap CIs).</p>
+    <p><strong>Data and code availability.</strong> Clinical scRNA-seq datasets are publicly available from NCBI GEO under accessions GSE151511 and GSE197268; AlphaFold Kinome predictions are available from EMBL-EBI (alphafold.ebi.ac.uk). All analysis scripts, processed cohort matrices, and raw perturbation outputs are archived at https://github.com/syntechkorea/turritopsis-cart-rejuvenation (companion CRISPR/cytokine benchmark at https://github.com/syntechkorea/cart-vs-cellgemma).</p>
   </div>
 </div>
 
@@ -742,9 +761,9 @@ def build_korean_html(imgs: dict[str, str]) -> str:
 
 <h1 class="title">AlphaFold Kinome과 CellGemma의 다중 스케일 결합을 통한 탈진 인간 CAR-T 세포의 약물 기반 부분 재프로그래밍 전략 탐색</h1>
 
-<div class="authors">구태우<sup>1*</sup> (Taewoo Koo)</div>
+<div class="authors">구태우<sup>1</sup> (Taewoo Koo)<a class="orcid" href="https://orcid.org/0009-0003-7651-2539"><span class="orcid-dot">iD</span>0009-0003-7651-2539</a></div>
 <div class="affiliations">
-  <sup>1</sup>독립 전산면역학 연구, 대한민국. <sup>*</sup>코드 및 데이터: github.com/syntechkorea/turritopsis-cart-rejuvenation (연계 CRISPR/사이토카인 벤치마크: github.com/syntechkorea/cart-vs-cellgemma).
+  <sup>1</sup>독립 연구자, 부산, 대한민국 (Independent Researcher, Busan, Republic of Korea).
 </div>
 
 <div class="abstract">
@@ -1037,7 +1056,8 @@ def build_korean_html(imgs: dict[str, str]) -> str:
     <p><strong>임상 단일세포 코호트 전처리.</strong> 탐색 코호트 GSE151511<sup>1</sup>에서 항-CD19 axi-cel 주입 산물 완전관해 4명(ac05, ac08, ac09, ac12)과 질병진행 4명(ac03, ac04, ac11, ac22; 32,460세포)을 추출하였다. 외부 검증 코호트 GSE197268<sup>16</sup>에서는 Haradhvala 등 보충표 1을 기준으로 반응 평가 가능한 primary 주입 산물 30명 전원(부분반응 Axi-P-05, 주입 산물 부재 Axi-N-06 및 재투여 Patient29-retreatment 제외; axi-cel CD28z 17명[R 11, NR 6] 및 tisa-cel 4-1BBz 13명[R 5, NR 8]; 동일 품질관리[유전자 &ge;200개, 미토콘드리아 &lt;15%] 통과 99,130/173,011세포)을 동일한 18,238개 유전자 공간에 정렬하여 library-size 정규화(10<sup>4</sup>) 및 log1p 변환을 적용하였다.</p>
     <p><strong>CellGemma 추론 및 음성대조 약물군.</strong> 총 187회의 섭동 추론은 로컬 Apple Silicon(M6, 24&nbsp;GB 통합 메모리)에서 google/cellgemma-e4b의 8-bit MLX 양자화 모델(galinilin/cellgemma-e4b-MLX-8bit, temperature&nbsp;=&nbsp;0.7, 최대 1,024 토큰)과 공식 PyTorch 3층 MLP ExpressionDecoder(decoders/tahoe/)로 수행하였다. 모든 약물 구조는 PubChem 기준으로 RDKit Canonical Isomeric SMILES로 정규화하였다(add_special_tokens=False). GSE151511 음성대조 20종(1.0&nbsp;&mu;M)은 aspirin, acetaminophen, ibuprofen, caffeine, penicillin G, amoxicillin, ciprofloxacin, fluconazole, acyclovir, omeprazole, loratadine, cetirizine, amlodipine, lisinopril, atorvastatin, furosemide, hydrochlorothiazide, diazepam, ondansetron 및 saccharin으로 구성하였으며, 이 중 10종을 GSE197268 전체 30명 기준선에도 추가 적용하였다.</p>
     <p><strong>AlphaFold Kinome 3차원 인산화 분석.</strong> EMBL-EBI AlphaFold Database REST API(alphafold.ebi.ac.uk/api/kinase-annotations; CC BY-NC 4.0)<sup>15</sup>에서 인간 UniProt 12종(FOXO1 Q12778, TCF7 P36402, LEF1 Q9UJU2, BACH2 Q9BYV9, HDAC1 Q13547, HDAC2 Q92769, HDAC3 O15379, TET2 Q6N021, PRDM1 O75626, NR4A3 Q92570, EGR2 P11161[부위 없음], TOX O94900)의 사전 계산된 3차원 키나아제–기질 인산화 예측을 수집하여 점수 0.30 이상 및 고신뢰(0.50 이상) 부위를 집계하였다.</p>
-    <p><strong>정량 지표, 소거 벤치마크 및 통계 분석.</strong> 임상 전환 유사도는 상위 500개 임상 차등 유전자에 대해 산출하였으며, 디코더 독립 1단계 순일치도는 상위·하위 500개 임상 유전자 대비 일치 토큰 수에서 불일치 토큰 수를 차감하여 계산하였다. 통계 검정에는 단측 Mann–Whitney U 검정과 11개 <em>n</em>&nbsp;=&nbsp;5 처방 대상 Benjamini–Hochberg FDR 보정, Welch <em>t</em>-검정, Cohen's <em>d</em>, 대응표본 <em>t</em>-검정(LOPO) 및 전체·평균이동 차감 잔차 벡터 대상 10,000회 유전자 라벨 순열 검정을 사용하였다. 비누출 ROC/AUPRC 소거 평가는 20종 음성대조 분포만으로 표준화하였다(2,000회 층화 부트스트랩 95% 신뢰구간). 전체 코드는 github.com/syntechkorea/turritopsis-cart-rejuvenation에 공개되어 있다.</p>
+    <p><strong>정량 지표, 소거 벤치마크 및 통계 분석.</strong> 임상 전환 유사도는 상위 500개 임상 차등 유전자에 대해 산출하였으며, 디코더 독립 1단계 순일치도는 상위·하위 500개 임상 유전자 대비 일치 토큰 수에서 불일치 토큰 수를 차감하여 계산하였다. 통계 검정에는 단측 Mann–Whitney U 검정과 11개 <em>n</em>&nbsp;=&nbsp;5 처방 대상 Benjamini–Hochberg FDR 보정, Welch <em>t</em>-검정, Cohen's <em>d</em>, 대응표본 <em>t</em>-검정(LOPO) 및 전체·평균이동 차감 잔차 벡터 대상 10,000회 유전자 라벨 순열 검정을 사용하였다. 비누출 ROC/AUPRC 소거 평가는 20종 음성대조 분포만으로 표준화하였다(2,000회 층화 부트스트랩 95% 신뢰구간).</p>
+    <p><strong>데이터 및 코드 공개 (Data and code availability).</strong> 임상 단일세포 데이터는 NCBI GEO(GSE151511, GSE197268)에서, AlphaFold Kinome 3차원 인산화 예측은 EMBL-EBI(alphafold.ebi.ac.uk)에서 공개 접근 가능하다. 본 연구의 전체 분석 코드와 결과 파일은 https://github.com/syntechkorea/turritopsis-cart-rejuvenation에 공개되어 있다(연계 CRISPR/사이토카인 벤치마크: https://github.com/syntechkorea/cart-vs-cellgemma).</p>
   </div>
 </div>
 
