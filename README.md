@@ -2,11 +2,11 @@
 
 # Turritopsis-CAR-T Functional Reprogramming
 
-**홍해파리(*Turritopsis dohrnii*, *Cell* 2026)의 역발달 기전을 바탕으로, AlphaFold Kinome(3D 인산화 신호) × CellGemma(단일세포 전사체, 총 187회 추론) 폐루프 파이프라인으로 탈진 인간 CAR-T의 약물 기반 부분 재프로그래밍 전략을 탐색·검증**
+**홍해파리(*Turritopsis dohrnii*, *Cell* 2026)의 역발달 기전을 바탕으로, AlphaFold Kinome(3D 인산화 신호) × CellGemma(단일세포 전사체, 총 211회 추론) 폐루프 파이프라인으로 탈진 인간 CAR-T의 약물 기반 부분 재프로그래밍 전략을 탐색·검증**
 
 [![Preprint PDF (EN)](https://img.shields.io/badge/Preprint_PDF_(EN)-Nature_Style_(10p)-8C1D18?style=flat-square)](manuscript/Turritopsis_CART_Rejuvenation_Nature_EN.pdf)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--7651--2539-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0003-7651-2539)
-[![Model](https://img.shields.io/badge/CellGemma-E4B_(MLX)_×_187_Runs-0F766E?style=flat-square)](https://huggingface.co/google/cellgemma-e4b)
+[![Model](https://img.shields.io/badge/CellGemma-E4B_(MLX)_×_211_Runs-0F766E?style=flat-square)](https://huggingface.co/google/cellgemma-e4b)
 [![Kinome](https://img.shields.io/badge/AlphaFold_Kinome-214_Phosphosites-1D4ED8?style=flat-square)](https://alphafold.ebi.ac.uk/)
 [![Cohort 1](https://img.shields.io/badge/Discovery-GSE151511_(8_pts)-4F46E5?style=flat-square)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151511)
 [![Cohort 2](https://img.shields.io/badge/External-GSE197268_(30_pts,_CD28z+4--1BBz)-D97706?style=flat-square)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE197268)
@@ -43,20 +43,20 @@
 
 ## 핵심 결과 요약
 
-> **전체 검증 규모**: **2개 독립 임상 CD19 CAR-T 코호트(총 38명, QC 통과 131,590세포)** — 탐색 코호트 `GSE151511` (Deng et al., *Nat. Med.* 2020, 8명, 32,460세포) + 외부 검증 코호트 `GSE197268` (Haradhvala et al., *Nat. Med.* 2022, 30명, 99,130세포; CD28z Axi-cel 17명 + 4-1BBz Tisa-cel 13명) 대상 **총 187회 로컬 CellGemma 가상 섭동** + EMBL-EBI **AlphaFold Kinome 3D 인산화 분석(12종 조절 단백질, 214개 부위)**
+> **전체 검증 규모**: **2개 독립 임상 CD19 CAR-T 코호트(총 38명, QC 통과 131,590세포)** — 탐색 코호트 `GSE151511` (Deng et al., *Nat. Med.* 2020, 8명, 32,460세포) + 외부 검증 코호트 `GSE197268` (Haradhvala et al., *Nat. Med.* 2022, 30명, 99,130세포; CD28z Axi-cel 17명 + 4-1BBz Tisa-cel 13명) 대상 **총 211회 로컬 CellGemma 가상 섭동** + EMBL-EBI **AlphaFold Kinome 3D 인산화 분석(12종 조절 단백질, 214개 부위)**
 
 | 검증 계층 | 대표 조건 / 발견 | 핵심 정량 수치 | 해석 |
 | :--- | :--- | :--- | :--- |
 | **`n = 5` BH-FDR 다중 반복 (11개 처방)** | **`Seq: Idelalisib → CHIR-99021`** (PI3Kδ → GSK3β) | `cos = +0.1264 ± 0.0415` (`P = 0.0077`, `q = 0.085`, `d = 1.53`) · 잔차 10k 순열 `P = 0.0010` | 전체 11개 `n = 5` 처방 중 **임상 전환 코사인 1위**; 4종 단독 약물은 전원 유의성 미달(`q ≥ 0.765`) |
 | **투여 순서 의존성 (`n = 5` 직접 검정)** | `Seq: Idelalisib → Vorinostat` vs 역순 `Vori → Idel` | Stage 1 **`+38.8 ± 15.7`** (`P = 0.0024`, 엄격 **`q = 0.026`**) vs 역순 `+11.2 ± 15.6` (`d = 1.76`, `P = 0.0119`) | PI3Kδ 선처리 후 HDACi 투여 시에만 엄격 BH-FDR `q < 0.05` 통과 |
-| **외부 코호트 `GSE197268` (CD28z + 4-1BBz)** | **`Seq: Idelalisib → CHIR-99021`** (제품별 층화 검증) | **Axi-cel CD28z `+0.2516`** (`P_perm = 0.0001`) · **Tisa-cel 4-1BBz `+0.1912`** (`P_perm = 0.0001`) | 두 임상 코호트 및 양대 CAR 공자극 도메인(**4개 층위 전부 1위**) 교차 일반화 입증 |
+| **외부 코호트 `GSE197268` (`n = 5` 반복 검증)** | **`Seq: Idelalisib → CHIR-99021`** (CD28z + 4-1BBz) | **Axi-cel `+0.1904 ± 0.0594`** vs Aspirin `+0.0329` (**`d = 3.31, P = 0.0009`**) · **Tisa-cel `+0.1044 ± 0.0809`** (5/5 양성, 잔차 `P_perm = 0.0015`) | 외부 Axi-cel에서 5/5 비겹침 완벽 분리; Tisa-cel에서도 일관된 양의 전환(`d = 0.91`) 확인 |
 | **비누출 소거 벤치마크 (ROC / AUPRC)** | 복합 점수(`Cos + S1 + ΔMem`) vs Tahoe 평균 이동 기준선 | 처방 수준 **`AUROC = 0.810`** (`P = 0.0176`) · 개별 실행 **`0.772`** (`P@3 = 1.00`, `P = 0.0010`) vs 기준선 `0.500` | 기준선(0.500) 및 단일 지표 대비 일관된 판별력 상승; 잔차 99.5%가 약물 고유 신호 |
 | **AlphaFold Kinome 3D 구조 허브** | `FOXO1(T24/S256/S319/S325)` · `CK2α(CSNK2A1)` | `AKT1/2/3 (0.49–0.65)` · `GSK3B S325 (0.51)` · `CK2→HDAC1/2/3 (0.68–0.73)` · `TOX S220 (0.49)` | `Seq: Idel → CHIR-99021`과 `Seq: Idel → Silmitasertib` (`n = 5`, `P = 0.0301`)의 3차원 구조 기전 규명 |
 | **단일 실행 이상치 & 혼합 코호트 경고** | `Co-Prompt: Idel + Ent` (`n = 5`) · `GSE197268 All-30` | `Idel+Ent`: `+0.1287 (n=1) → +0.0329 (n=5, P=0.815)` · 혼합 `All-30` 군 비교 `P = 0.763` | `n = 1` OOD 스파이크의 정직한 필터링 및 CD28z/4-1BBz 제품별 층화 평가 필수성 입증 |
 
 ---
 
-## 파이프라인 개요 (Multi-Scale Closed-Loop, 총 187회 추론)
+## 파이프라인 개요 (Multi-Scale Closed-Loop, 총 211회 추론)
 
 ```mermaid
 flowchart LR
@@ -157,14 +157,14 @@ flowchart LR
 
 | 처방 (`GSE151511` `n = 5`) | GSE151511 Cosine (`P` / BH `q`) | GSE151511 Stage 1 (`P` / BH `q`) | 잔차 10k 순열 `P_perm` | 외부 GSE197268 Axi-cel (CD28z) | 외부 GSE197268 Tisa-cel (4-1BBz) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`Seq: Idelalisib → CHIR-99021`** | **`+0.1264`** (`0.008` / `0.085`) | `+23.0` (`0.063` / `0.231`) | **`0.0010`** (`z = +3.27`) | **`+0.2516`** (`P = 0.0001`) | **`+0.1912`** (`P = 0.0001`) |
+| **`Seq: Idelalisib → CHIR-99021`** | **`+0.1264`** (`0.008` / `0.085`) | `+23.0` (`0.063` / `0.231`) | **`0.0010`** (`z = +3.27`) | **`+0.1904 ± 0.0594`** (`n = 5`, **`P = 0.0009`**) | **`+0.1044 ± 0.0809`** (`n = 5`, **`P_perm = 0.0015`**) |
 | **`Co-Prompt: Idelalisib + Vorinostat`** | **`+0.1048`** (`0.018` / `0.097`) | **`+21.0`** (`0.045` / `0.231`) | **`0.0078`** (`z = +2.60`) | **`+0.1266`** (`P = 0.0030`) | `−0.0484` (`S1 = −13`) |
 | **`Seq: Idelalisib → Silmitasertib`** | **`+0.1016`** (`0.030` / `0.110`) | `+12.2` (`0.188` / `0.518`) | **`0.0117`** (`z = +2.40`) | `+0.0856` (`S1 = +27`) | `−0.0232` (`S1 = +53`) |
 | **`Seq: Idelalisib → Vorinostat`*** | `+0.0854` (`0.096` / `0.211`) | **`+38.8`** (`0.002` / **`0.026`**) | `0.0269` (`z = +1.98`) | `+0.0803` (All-30) | — |
 | `Seq: Vorinostat → Idelalisib` (역순) | `+0.0895` (`0.074` / `0.204`) | `+11.2` (`0.282` / `0.620`) | `0.0203` (`z = +2.10`) | `+0.0394` (All-30) | — |
 | `Seq: Idelalisib → Entinostat` | `+0.0690` (`0.282` / `0.517`) | `+3.8` (`0.683` / `0.835`) | `0.0586` (`z = +1.57`) | **`+0.1740`** (`P = 0.0005`, `S1 = +74`) | `+0.0670` (`S1 = +89`) |
 | `Co-Prompt: Idelalisib + Entinostat` | `+0.0329` (`0.815` / `0.988`) | `+1.6` (`0.671` / `0.835`) | — | `+0.0587` (`S1 = +5`) | **`+0.1643`** (`P = 0.0006`) |
-| 단독 약물 4종 (`Idel`, `Umbr`, `SAHA 5uM`, `Silm`) | `+0.0037 ~ +0.0610` (`ns`, `q ≥ 0.765`) | `−15.8 ~ +5.4` (`ns`) | — | 대조 Aspirin `+0.0708` (`ns`) | 대조 Aspirin `−0.0060` (`ns`) |
+| 단독 약물 4종 (`Idel`, `Umbr`, `SAHA 5uM`, `Silm`) | `+0.0037 ~ +0.0610` (`ns`, `q ≥ 0.765`) | `−15.8 ~ +5.4` (`ns`) | — | 대조 Aspirin (`n = 5`): `+0.0329 ± 0.0318` | 대조 Aspirin (`n = 5`): `+0.0392 ± 0.0611` |
 
 - **순서 의존성 정량 검증** (`*`): `Idelalisib → Vorinostat`(`n = 5`)은 역순 `Vorinostat → Idelalisib` 대비 Stage 1 순일치도에서 **`Cohen's d = 1.76` (Welch `P = 0.0119`, Mann–Whitney `P = 0.0159`)**로 유의하게 높았습니다.
 - **비누출 소거 벤치마크**: Tahoe 평균 이동 기준선(`AUROC = 0.500`, 모든 코호트 순열 검정 `P ≥ 0.133`) 대비 3지표 복합 점수(`Cos + S1 + ΔMem`)는 처방 수준 **`AUROC = 0.810`** (`95% CI 0.62–0.96`, `P = 0.0176`), 평균 미적용 개별 실행 수준 **`AUROC = 0.772`** (`AUPRC = 0.782`, `Precision@3 = 1.00`, `P = 0.0010`), 후보군 내부 순차 비교 **`AUROC = 0.964`** (`P = 0.0061`)를 달성했습니다.

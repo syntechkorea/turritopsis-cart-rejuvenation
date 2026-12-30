@@ -33,6 +33,7 @@ plt.rcParams.update({
 
 def main() -> None:
     scie = json.loads(Path("results/scie_validation.json").read_text(encoding="utf-8"))
+    ext_n5 = json.loads(Path("results/gse197268_replicates_n5.json").read_text(encoding="utf-8"))
     bench = json.loads(Path("results/scie_benchmark_metrics.json").read_text(encoding="utf-8"))
     bval = json.loads(Path("results/biorxiv_validation.json").read_text(encoding="utf-8"))
     rep_prev = json.loads(Path("results/replicate_validation_n5.json").read_text(encoding="utf-8"))
@@ -131,27 +132,65 @@ def main() -> None:
     p_tisa = bench["permutation_10k_gse197268"]["tisacel_13"]
 
     ext_items = [
-        ("Seq: Idel → CHIR-99021", "Seq: Idelalisib -> CHIR-99021"),
-        ("Seq: Idel → Entinostat", "Seq: Idelalisib -> Entinostat"),
-        ("Co: Idel + Entinostat", "Co-Prompt: Idelalisib + Entinostat"),
-        ("Co: Idel + Vorinostat", "Co-Prompt: Idelalisib + Vorinostat"),
-        ("Seq: Idel → Silmitasertib", "Seq: Idelalisib -> Silmitasertib"),
-        ("Control: Aspirin (1 µM)", "Control: Aspirin (1 uM)"),
+        ("Seq: Idel → CHIR-99021\n(n = 5)", "Seq: Idelalisib -> CHIR-99021", True),
+        ("Seq: Idel → Entinostat", "Seq: Idelalisib -> Entinostat", False),
+        ("Co: Idel + Entinostat", "Co-Prompt: Idelalisib + Entinostat", False),
+        ("Co: Idel + Vorinostat", "Co-Prompt: Idelalisib + Vorinostat", False),
+        ("Seq: Idel → Silmitasertib", "Seq: Idelalisib -> Silmitasertib", False),
+        ("Control: Aspirin (1 µM)\n(n = 5)", "Control: Aspirin (1 uM)", True),
     ]
 
     y2 = np.arange(len(ext_items))
     h2 = 0.35
-    axi_vals = [axi_map[k]["clinical_reversal_cosine"] for _, k in ext_items]
-    tisa_vals = [tisa_map[k]["clinical_reversal_cosine"] for _, k in ext_items]
+    axi_vals, axi_errs, tisa_vals, tisa_errs = [], [], [], []
+    for _, k, is_n5 in ext_items:
+        if is_n5:
+            axi_vals.append(ext_n5["cohorts"]["axicel_17"][k]["cos_mean"])
+            axi_errs.append(ext_n5["cohorts"]["axicel_17"][k]["cos_sd"])
+            tisa_vals.append(ext_n5["cohorts"]["tisacel_13"][k]["cos_mean"])
+            tisa_errs.append(ext_n5["cohorts"]["tisacel_13"][k]["cos_sd"])
+        else:
+            axi_vals.append(axi_map[k]["clinical_reversal_cosine"])
+            axi_errs.append(0.0)
+            tisa_vals.append(tisa_map[k]["clinical_reversal_cosine"])
+            tisa_errs.append(0.0)
 
-    ax2.barh(y2 - h2 / 2, axi_vals, height=h2, color="#2563eb", alpha=0.86, edgecolor="#0f172a", lw=0.75, label="Axi-cel CD28z (n=17)")
-    ax2.barh(y2 + h2 / 2, tisa_vals, height=h2, color="#0d9488", alpha=0.86, edgecolor="#0f172a", lw=0.75, label="Tisa-cel 4-1BBz (n=13)")
+    ax2.barh(
+        y2 - h2 / 2, axi_vals, xerr=[e if e > 0 else np.nan for e in axi_errs],
+        height=h2, color="#2563eb", alpha=0.86, edgecolor="#0f172a", lw=0.75,
+        capsize=2.2, error_kw={"elinewidth": 0.85, "ecolor": "#1e293b"},
+        label="Axi-cel CD28z (n=17)",
+    )
+    ax2.barh(
+        y2 + h2 / 2, tisa_vals, xerr=[e if e > 0 else np.nan for e in tisa_errs],
+        height=h2, color="#0d9488", alpha=0.86, edgecolor="#0f172a", lw=0.75,
+        capsize=2.2, error_kw={"elinewidth": 0.85, "ecolor": "#1e293b"},
+        label="Tisa-cel 4-1BBz (n=13)",
+    )
+    # Overlay individual replicate dots for n=5 rows
+    rng2 = np.random.default_rng(19)
+    for i, (_, k, is_n5) in enumerate(ext_items):
+        if is_n5:
+            av_pts = [r["clinical_reversal_cosine"] for r in ext_n5["cohorts"]["axicel_17"][k]["runs"]]
+            tv_pts = [r["clinical_reversal_cosine"] for r in ext_n5["cohorts"]["tisacel_13"][k]["runs"]]
+            ax2.scatter(av_pts, np.full(len(av_pts), i - h2 / 2) + rng2.uniform(-0.07, 0.07, len(av_pts)), s=11, color="#0f172a", alpha=0.72, zorder=4, edgecolors="white", linewidths=0.3)
+            ax2.scatter(tv_pts, np.full(len(tv_pts), i + h2 / 2) + rng2.uniform(-0.07, 0.07, len(tv_pts)), s=11, color="#0f172a", alpha=0.72, zorder=4, edgecolors="white", linewidths=0.3)
+
     ax2.axvline(0.0, color="#334155", lw=0.85)
     ax2.axvline(p_axi["Tahoe Mean-Shift Baseline"]["obs_cos"], color="#2563eb", lw=0.9, ls=":", alpha=0.7)
     ax2.axvline(p_tisa["Tahoe Mean-Shift Baseline"]["obs_cos"], color="#0d9488", lw=0.9, ls=":", alpha=0.7)
     ax2.axhline(4.5, color="#94a3b8", lw=0.8, ls="--")
 
-    def star_for(p_dict: dict, key: str) -> str:
+    def star_for(p_dict: dict, key: str, is_n5: bool, ck: str) -> str:
+        if is_n5:
+            pv = ext_n5["cohorts"][ck][key]["consensus_perm_10k_residual"]["perm_p"]
+            if pv <= 0.0005:
+                return "***"
+            if pv <= 0.005:
+                return "**"
+            if pv <= 0.05:
+                return "*"
+            return ""
         if key not in p_dict:
             return ""
         pv = p_dict[key]["perm_p"]
@@ -163,34 +202,37 @@ def main() -> None:
             return "*"
         return ""
 
-    for i, (_, key) in enumerate(ext_items):
-        av, tv = axi_vals[i], tisa_vals[i]
-        sa, st = star_for(p_axi, key), star_for(p_tisa, key)
+    for i, (_, key, is_n5) in enumerate(ext_items):
+        av, ae, tv, te = axi_vals[i], axi_errs[i], tisa_vals[i], tisa_errs[i]
+        sa = star_for(p_axi, key, is_n5, "axicel_17")
+        st = star_for(p_tisa, key, is_n5, "tisacel_13")
         if av >= 0:
-            ax2.text(av + 0.006, i - h2 / 2, f"{av:+.3f}{sa}", va="center", ha="left", fontsize=6.5, fontweight="bold", color="#1d4ed8")
+            x_a = (max(av + ae, max(r["clinical_reversal_cosine"] for r in ext_n5["cohorts"]["axicel_17"][key]["runs"])) if is_n5 else av) + 0.006
+            ax2.text(x_a, i - h2 / 2, f"{av:+.3f}{sa}", va="center", ha="left", fontsize=6.4, fontweight="bold", color="#1d4ed8")
         else:
-            ax2.text(av - 0.006, i - h2 / 2, f"{av:+.3f}", va="center", ha="right", fontsize=6.5, color="#64748b")
+            ax2.text(av - 0.006, i - h2 / 2, f"{av:+.3f}", va="center", ha="right", fontsize=6.4, color="#475569")
         if tv >= 0:
-            ax2.text(tv + 0.006, i + h2 / 2, f"{tv:+.3f}{st}", va="center", ha="left", fontsize=6.5, fontweight="bold", color="#0f766e")
+            x_t = (max(tv + te, max(r["clinical_reversal_cosine"] for r in ext_n5["cohorts"]["tisacel_13"][key]["runs"])) if is_n5 else tv) + 0.006
+            ax2.text(x_t, i + h2 / 2, f"{tv:+.3f}{st}", va="center", ha="left", fontsize=6.4, fontweight="bold", color="#0f766e")
         else:
-            ax2.text(tv - 0.006, i + h2 / 2, f"{tv:+.3f}", va="center", ha="right", fontsize=6.5, color="#475569")
+            ax2.text(tv - 0.006, i + h2 / 2, f"{tv:+.3f}", va="center", ha="right", fontsize=6.4, color="#475569")
 
     ax2.set_yticks(y2)
-    ax2.set_yticklabels([x[0] for x in ext_items], fontsize=7.5, fontweight="bold")
+    ax2.set_yticklabels([x[0] for x in ext_items], fontsize=7.4, fontweight="bold")
     ax2.invert_yaxis()
-    ax2.set_xlim(-0.125, 0.345)
+    ax2.set_xlim(-0.125, 0.385)
     ax2.grid(axis="x", color="#e2e8f0", ls=":", alpha=0.7)
     ax2.set_xlabel("External Cohort Clinical Reversal Cosine", fontsize=8.4, fontweight="bold")
     ax2.set_title("b   External GSE197268 (CD28z & 4-1BBz)", fontsize=9.6, fontweight="bold", loc="left", pad=12)
-    ax2.legend(loc="lower right", fontsize=6.7, frameon=True, facecolor="white", edgecolor="#cbd5e1")
+    ax2.legend(loc="center right", bbox_to_anchor=(0.99, 0.44), fontsize=6.5, frameon=True, facecolor="white", edgecolor="#cbd5e1")
     ax2.text(
-        0.98, 0.25,
-        "10k gene-perm P:\n*** P≤0.0005  ** P≤0.003\nDotted: Mean-Shift null",
+        0.99, 0.22,
+        "n=5 vs Aspirin (Axi-cel):\nd=3.31, Welch P=0.0009\n*** P≤0.0005  ** P≤0.003",
         transform=ax2.transAxes,
         ha="right",
-        fontsize=6.1,
+        fontsize=5.9,
         color="#334155",
-        bbox=dict(boxstyle="round,pad=0.28", facecolor="#f8fafc", edgecolor="#cbd5e1", lw=0.7),
+        bbox=dict(boxstyle="round,pad=0.26", facecolor="#f8fafc", edgecolor="#cbd5e1", lw=0.7),
     )
 
     # ------------------------------------------------------------------
