@@ -13,7 +13,7 @@
 [![Cohort 1](https://img.shields.io/badge/Discovery-GSE151511_(8_pts)-4F46E5?style=flat-square)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151511)
 [![Cohort 2](https://img.shields.io/badge/External-GSE197268_(30_pts,_CD28z+4--1BBz)-D97706?style=flat-square)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE197268)
 
-[Preprint PDF](manuscript/Turritopsis_CART_Rejuvenation_Nature_EN.pdf) · [연구 배경](#연구-배경-홍해파리-역발달에서-car-t-재프로그래밍으로) · [핵심 결과](#핵심-결과-요약) · [파이프라인](#파이프라인-개요-multi-scale-closed-loop-총-187회-추론) · [초기 스크린](#농도-반응-및-trade-off-분석) · [귀무분포·LOPO](#통계적-귀무분포-개별-환자-일반화-및-순차-투여-검증) · [AlphaFold Kinome](#alphafold-kinome-3d-인산화-지도-및-폐루프-검증) · [외부 코호트·FDR·AUROC](#n5-fdr-검정-외부-코호트-gse197268-교차-검증-및-소거-벤치마크) · [실행 방법](#환경-설정-및-재현)
+[Preprint PDF](manuscript/Turritopsis_CART_Rejuvenation_Nature_EN.pdf) · [연구 배경](#연구-배경-홍해파리-역발달에서-car-t-재프로그래밍으로) · [핵심 결과](#핵심-결과-요약) · [파이프라인](#파이프라인-개요-multi-scale-closed-loop-총-211회-추론) · [초기 스크린](#농도-반응-및-trade-off-분석) · [귀무분포·LOPO](#통계적-귀무분포-개별-환자-일반화-및-순차-투여-검증) · [AlphaFold Kinome](#alphafold-kinome-3d-인산화-지도-및-폐루프-검증) · [외부 코호트·FDR·AUROC](#n5-fdr-검정-외부-코호트-gse197268-교차-검증-및-소거-벤치마크) · [실행 방법](#환경-설정-및-재현)
 
 </div>
 
@@ -37,7 +37,7 @@
 | **기억 스위치 (`FoxO` / `FOXO1`)** | 역발달 과정에서 보존된 `FoxO` 프로그램 활성화 | 인간 CAR-T 기억 표현형(`TCF7`, `IL7R`)을 지배하는 핵심 전사인자 |
 | **Wnt / 후성유전 축 (`GSK3β` · `HDAC`)** | 유전체 수준에서 Wnt 계열 확장 및 `SAHA`로 크로마틴 개방 | `FOXO1 S325` 인산화 잠금(GSK3β) 및 Class I HDAC에 의한 탈진 크로마틴 고정 |
 
-> **핵심 질문**: 영구적인 CRISPR 유전자 편집은 안전성과 규제 부담이 큽니다. 대신 저분자 약물로 탈진 T세포의 표현형만 가역적으로 되돌릴 수 있다면 *ex vivo* 및 *in vivo* CAR-T의 제조·임상 장벽을 크게 낮출 수 있습니다. 본 프로젝트는 **항암 살상력(`GZMB`, `PRF1`, `IFNG`)은 유지하면서 `FOXO1` 중심 기억 프로그램만 끌어올리는 약물·농도·투여 순서**를 **AlphaFold Kinome 3D 인산화 지도 × CellGemma 187회 추론 × 2개 독립 임상 코호트(38명, 131,590세포)**로 검증했습니다.
+> **핵심 질문**: 영구적인 CRISPR 유전자 편집은 안전성과 규제 부담이 큽니다. 대신 저분자 약물로 탈진 T세포의 표현형만 가역적으로 되돌릴 수 있다면 *ex vivo* 및 *in vivo* CAR-T의 제조·임상 장벽을 크게 낮출 수 있습니다. 본 프로젝트는 **항암 살상력(`GZMB`, `PRF1`, `IFNG`)은 유지하면서 `FOXO1` 중심 기억 프로그램만 끌어올리는 약물·농도·투여 순서**를 **AlphaFold Kinome 3D 인산화 지도 × CellGemma 211회 추론 × 2개 독립 임상 코호트(38명, 131,590세포)**로 검증했습니다.
 
 > **연계 저장소**: 영구 유전자 편집(CRISPR KO)과 사이토카인 공학 기반 접근은 [`cart-vs-cellgemma`](https://github.com/syntechkorea/cart-vs-cellgemma)에서 다룹니다.
 
@@ -65,7 +65,7 @@ flowchart LR
     A["탐색 코호트 GSE151511<br/>(Axi-cel 8명 · 32,460 cells)"] --> B["초기 스크린 & 귀무·LOPO<br/>18조건 · 20종 FDA 대조<br/>PD 4명 LOPO (82회, Fig 1–6)"]
     A --> C["AlphaFold Kinome 3D<br/>12종 CAR-T 조절 단백질<br/>214개 Ser/Thr 인산화 지도"]
     C --> D["폐루프 키나아제 억제제<br/>CK2α · GSK3β · CK1ε · SGK1<br/>(18회, Fig 7)"]
-    B --> E["SCIE 통계·외부 검증 (87회)<br/>11개 처방 n=5 BH-FDR<br/>10,000회 잔차 순열 · AUROC"]
+    B --> E["SCIE 통계·외부 검증 (111회)<br/>11개 처방 n=5 BH-FDR<br/>10,000회 잔차 순열 · AUROC"]
     D --> E
     F["외부 코호트 GSE197268<br/>(30명 · 99,130 cells<br/>Axi-cel CD28z + Tisa-cel 4-1BBz)"] --> E
     E --> G["Nature 스타일 벡터 PDF (10p)<br/>전 층위 1위: Idel → CHIR-99021"]
@@ -73,11 +73,11 @@ flowchart LR
 
 - **탐색 코호트 (`GSE151511`, Deng et al. *Nat. Med.* 2020)**: 3개월 PET/CT 기준 완전관해(CR 4명) vs 질병진행(PD 4명, 32,460세포)을 18,238개 단백질 코딩 유전자에 정렬.
 - **독립 외부 코호트 (`GSE197268`, Haradhvala et al. *Nat. Med.* 2022)**: 원문 보충표(`STable1`) 기준 반응 평가 가능한 30명 primary 주입 산물 전원(Axi-cel CD28z 17명 + Tisa-cel 4-1BBz 13명, QC 통과 99,130 / 원시 173,011세포)을 동일한 18,238-유전자 공간으로 전처리 (`src/prepare_gse197268.py`). 두 코호트의 임상 내성 벡터는 상위 500 DEGs 기준 `Pearson r = +0.3944` (`P = 4.72 × 10⁻²⁰`, `Spearman ρ = +0.4106`)로 유의하게 보존되었습니다.
-- **총 187회 로컬 CellGemma 추론 구성**:
+- **총 211회 로컬 CellGemma 추론 구성**:
   1. 초기 18조건 스크리닝 (`run_drug_screen.py`, 18회) + 초기 3조건 `n = 5` 반복 (`run_replicates.py`, 15회)
   2. 20종 FDA 음성대조 귀무분포 + PD 4명 개별 LOPO + 순차 2단계 초회 검증 (`run_biorxiv_validation.py`, 49회)
   3. AlphaFold Kinome 3D 인산화 분석 (`analyze_alphafold_kinome.py`) + 구조 도출 키나아제 억제제 폐루프 검증 (`run_kinome_closed_loop.py`, 18회)
-  4. **SCIE 보강 검증 (`run_scie_validation.py`, 87회)**: 5개 순차 요법 + `Idel + Ent`의 `n = 5` 반복 완성(44회) + 외부 코호트 `GSE197268` 전체 30명(후보 10종 + 외부 음성대조 10종) 및 제품별(Axi-cel CD28z / Tisa-cel 4-1BBz) 교차 검증(43회)
+  4. **SCIE 보강 검증 (`run_scie_validation.py` + `run_gse197268_replicates.py`, 111회)**: 5개 순차 요법 + `Idel + Ent`의 `n = 5` 반복 완성(44회) + 외부 코호트 `GSE197268` 전체 30명 및 제품별 교차 검증(43회) + 외부 Axi-cel/Tisa-cel `n = 5` 반복 확정(24회)
   5. **정량 소거 벤치마크 (`run_scie_benchmark.py`)**: 비누출 AUROC/AUPRC + 10,000회 유전자 라벨 순열 및 Tahoe 평균 이동 차감 잔차 검증
 
 ---
@@ -199,6 +199,7 @@ flowchart LR
 │   ├── analyze_alphafold_kinome.py  # EMBL-EBI AlphaFold Kinome 12종 기질 3D 인산화 분석
 │   ├── run_kinome_closed_loop.py    # AlphaFold Kinome 도출 키나아제 억제제 CellGemma 폐루프 검증
 │   ├── run_scie_validation.py       # 11개 처방 n=5 BH-FDR 완성 + GSE197268 외부 교차 검증 (87회)
+│   ├── run_gse197268_replicates.py  # 외부 Axi-cel/Tisa-cel n=5 반복 검증 (24회)
 │   ├── run_scie_benchmark.py        # 비누출 소거 AUROC/AUPRC + 10,000회 잔차 순열 벤치마크
 │   ├── generate_figures.py          # Figure 1~4 생성 (PNG + Vector SVG)
 │   ├── generate_fig5.py             # Figure 5 생성 (n=5 반복 검증)
@@ -206,7 +207,7 @@ flowchart LR
 │   ├── generate_fig7.py             # Figure 7 생성 (AlphaFold Kinome × CellGemma 멀티스케일)
 │   └── generate_fig8.py             # Figure 8 생성 (n=5 BH-FDR · GSE197268 · 소거 ROC)
 ├── figures/                         # Graphical Abstract + Figure 1~8 (PNG & Vector SVG)
-├── results/                         # 전체 187회 CellGemma + AlphaFold Kinome + 벤치마크 JSON/NPZ
+├── results/                         # 전체 211회 CellGemma + AlphaFold Kinome + 벤치마크 JSON/NPZ
 ├── data/
 │   ├── gse151511_processed.npz      # 탐색 코호트 GSE151511 (8명, 32,460세포)
 │   └── gse197268_processed.npz      # 외부 코호트 GSE197268 (30명, 99,130세포; CD28z + 4-1BBz)
@@ -233,9 +234,10 @@ uv run python src/run_biorxiv_validation.py
 uv run python src/analyze_alphafold_kinome.py
 uv run python src/run_kinome_closed_loop.py
 
-# 2) 독립 외부 코호트 GSE197268 전처리 + SCIE 검증 (n=5 BH-FDR & 외부 교차 검증 87회) + 소거 벤치마크
+# 2) 독립 외부 코호트 GSE197268 전처리 + SCIE 검증 (n=5 BH-FDR & 외부 교차 검증 111회) + 소거 벤치마크
 uv run python src/prepare_gse197268.py
 uv run python src/run_scie_validation.py
+uv run python src/run_gse197268_replicates.py
 uv run python src/run_scie_benchmark.py
 
 # 3) 전체 Figure 1–8 (300 DPI PNG + 벡터 SVG) 및 영문 Nature 스타일 PDF 재생성
