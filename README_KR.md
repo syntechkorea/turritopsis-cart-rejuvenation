@@ -249,10 +249,10 @@ uv run python src/generate_fig8.py
 
 ## 참고문헌 & 작성자
 
-- **Life-Cycle Reversal**: Grigorenko, A. P., Gusev, F. E., Rogaev, E. I. et al. (2026). *Genome reprogramming drives life cycle reversal and organismal rejuvenation.* **Cell**. doi:`10.1016/j.cell.2026.10.048`
-- **CellGemma**: Wang, E., Mahmoudieh, P., June, C. H., Baker, D. J., Azizi, S. et al. (2026). *Predicting transcriptional responses to diverse perturbations with CellGemma.* **bioRxiv**. doi:`10.64898/2026.12.02.770332` ([`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b))
-- **AlphaFold Kinome**: Basu, S., Zielinski, M., Assael, Y., Curran, J., Nurse, P., Kohli, P. et al. (2026). *Structure-based prediction of kinase signalling across evolution.* **bioRxiv**. doi:`10.64898/2026.12.10.772706`
-- **CAR-T Memory Regulator**: Doan, A. E., Mueller, K. P., Chen, A. Y., ..., Jung, I.-Y. et al. (2024). *FOXO1 is a master regulator of memory programming in CAR T cells.* **Nature**, 629, 211–218. doi:`10.1038/s41586-024-07300-8`
+- **Life-Cycle Reversal**: Grigorenko, A. P., Gusev, F. E., Erofeeva, T. V. et al. (2026). *Genome reprogramming drives life cycle reversal and organismal rejuvenation.* **Cell**, 189, 7994–8015.e12. doi:`10.1016/j.cell.2026.10.048`
+- **CellGemma**: Wang, E., Mahmoudieh, P., Zhou, W. et al. (2026). *Predicting transcriptional responses to diverse perturbations with CellGemma.* **bioRxiv**. doi:`10.64898/2026.12.02.770332` ([`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b))
+- **AlphaFold Kinome**: Basu, S., Zielinski, M., Assael, Y. M. et al. (2026). *Structure-based prediction of kinase signalling across evolution.* **bioRxiv**. doi:`10.64898/2026.12.10.772706`
+- **CAR-T Memory Regulator**: Doan, A. E. et al. (2024). *FOXO1 is a master regulator of memory programming in CAR T cells.* **Nature**, 629, 211–218. doi:`10.1038/s41586-024-07300-8`; Chan, J. D. et al. (2024). **Nature**, 629, 201–210. doi:`10.1038/s41586-024-07242-1`
 - **Discovery Cohort**: Deng, Q. et al. (2020). **Nature Medicine**, 26, 1878–1887 (`GSE151511`). doi:`10.1038/s41591-020-1061-7`
 - **External Validation Cohort**: Haradhvala, N. J. et al. (2022). *Distinct cellular dynamics associated with response to CAR-T therapy for refractory B cell lymphoma.* **Nature Medicine**, 28, 1848–1859 (`GSE197268`). doi:`10.1038/s41591-022-01959-0`
 - **Related Repo**: [`syntechkorea/cart-vs-cellgemma`](https://github.com/syntechkorea/cart-vs-cellgemma) (CRISPR KO & Cytokine Engineering Virtual Screen).

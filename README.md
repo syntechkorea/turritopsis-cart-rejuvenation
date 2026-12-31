@@ -212,9 +212,9 @@ uv run python src/generate_fig8.py
 
 ## Key References & Author
 
-- **Life-Cycle Reversal**: Grigorenko, A. P., Gusev, F. E., Rogaev, E. I. et al. *Cell* (2026). doi:`10.1016/j.cell.2026.10.048`
-- **CellGemma**: Wang, E., Mahmoudieh, P., June, C. H., Baker, D. J., Azizi, S. et al. *bioRxiv* (2026). doi:`10.64898/2026.12.02.770332`
-- **AlphaFold Kinome**: Basu, S., Zielinski, M., Nurse, P., Kohli, P. et al. *bioRxiv* (2026). doi:`10.64898/2026.12.10.772706`
+- **Life-Cycle Reversal**: Grigorenko, A. P., Gusev, F. E., Erofeeva, T. V. et al. *Cell* **189**, 7994–8015.e12 (2026). doi:`10.1016/j.cell.2026.10.048`
+- **CellGemma**: Wang, E., Mahmoudieh, P., Zhou, W. et al. *bioRxiv* (2026). doi:`10.64898/2026.12.02.770332`
+- **AlphaFold Kinome**: Basu, S., Zielinski, M., Assael, Y. M. et al. *bioRxiv* (2026). doi:`10.64898/2026.12.10.772706`
 - **CAR-T FOXO1 Memory Axis**: Doan, A. E. et al. *Nature* **629**, 211–218 (2024); Chan, J. D. et al. *Nature* **629**, 201–210 (2024).
 - **Discovery Cohort (`GSE151511`)**: Deng, Q. et al. *Nature Medicine* **26**, 1878–1887 (2020). doi:`10.1038/s41591-020-1061-7`
 - **External Validation Cohort (`GSE197268`)**: Haradhvala, N. J. et al. *Nature Medicine* **28**, 1848–1859 (2022). doi:`10.1038/s41591-022-01959-0`
